@@ -90,41 +90,41 @@
         <div class="grupo-plano"><b>Premium</b><span class="selo">Recomendado</span></div>
         <label class="periodo">
           <input type="radio" name="oferta" value="premium-anual" data-plano="premium" data-periodo="anual"
-                 data-total="Cobrança anual de R$ 238,80. Renova uma vez por ano até você cancelar." checked>
+                 data-total="Cobrança anual de R$ 239,99. Renova uma vez por ano até você cancelar." checked>
           <div class="rotulo">Anual</div>
-          <div class="valor">R$&nbsp;19,90<small>/mês</small></div>
+          <div class="valor">R$&nbsp;20,00<small>/mês</small></div>
           <div class="cada">cobrança anual</div>
-          <span class="economize">economize R$ 120 por ano</span>
+          <span class="economize">economize R$ 119,89 por ano</span>
         </label>
         <label class="periodo">
           <input type="radio" name="oferta" value="premium-mensal" data-plano="premium" data-periodo="mensal"
-                 data-total="Cobrança de R$ 29,90 por mês. Cancele quando quiser.">
+                 data-total="Cobrança de R$ 29,99 por mês. Cancele quando quiser.">
           <div class="rotulo">Mensal</div>
-          <div class="valor">R$&nbsp;29,90<small>/mês</small></div>
+          <div class="valor">R$&nbsp;29,99<small>/mês</small></div>
           <div class="cada">cancele quando quiser</div>
         </label>
 
         <div class="grupo-plano"><b>Sync</b></div>
         <label class="periodo">
           <input type="radio" name="oferta" value="sync-anual" data-plano="sync" data-periodo="anual"
-                 data-total="Cobrança anual de R$ 149,90. Renova uma vez por ano até você cancelar.">
+                 data-total="Cobrança anual de R$ 149,99. Renova uma vez por ano até você cancelar.">
           <div class="rotulo">Anual</div>
-          <div class="valor">R$&nbsp;12,49<small>/mês</small></div>
+          <div class="valor">R$&nbsp;12,50<small>/mês</small></div>
           <div class="cada">cobrança anual</div>
-          <span class="economize">economize R$ 28,90 por ano</span>
+          <span class="economize">economize R$ 29,89 por ano</span>
         </label>
         <label class="periodo">
           <input type="radio" name="oferta" value="sync-mensal" data-plano="sync" data-periodo="mensal"
-                 data-total="Cobrança de R$ 14,90 por mês. Cancele quando quiser.">
+                 data-total="Cobrança de R$ 14,99 por mês. Cancele quando quiser.">
           <div class="rotulo">Mensal</div>
-          <div class="valor">R$&nbsp;14,90<small>/mês</small></div>
+          <div class="valor">R$&nbsp;14,99<small>/mês</small></div>
           <div class="cada">cancele quando quiser</div>
         </label>
         <label class="periodo" id="open-finance" style="grid-column:1/-1;display:none">
           <input type="radio" name="oferta" value="open-finance-mensal" data-plano="open_finance" data-periodo="mensal"
-                 data-total="Cobrança de R$ 10,00 por mês, por banco conectado.">
+                 data-total="Cobrança de R$ 9,99 por mês, por banco conectado.">
           <div class="rotulo">Conexão Open Finance</div>
-          <div class="valor">R$ 10,00</div>
+          <div class="valor">R$ 9,99</div>
           <div class="cada">por mês, por banco conectado · disponível para Premium liberado por cortesia</div>
         </label>
       </div>
@@ -411,7 +411,7 @@ if (planoPedido === 'open_finance') {
   document.getElementById('open-finance').style.display = '';
   form.querySelector('input[value="open-finance-mensal"]').checked = true;
   document.querySelector('h1').textContent = 'Adicionar conexão bancária';
-  document.querySelector('.sub').textContent = 'R$ 10,00 por mês para cobrir uma conexão Open Finance.';
+  document.querySelector('.sub').textContent = 'R$ 9,99 por mês para cobrir uma conexão Open Finance.';
 }
 
 const total = document.getElementById('total');

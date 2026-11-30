@@ -11,11 +11,11 @@ está aqui e em https://libmoney.com.br/.
 
 ## O que mudou (e não vale mais)
 
-- O LibMoney **não é mais** vendido como Licença Vitalícia de R$ 29,90 em
+- O LibMoney **não é mais** vendido como Licença Vitalícia de R$ 29,99 em
   pagamento único, nem tem 7 dias de teste para o app. Desde outubro de 2026
   o app para Android é gratuito, sem prazo. Quem comprou a Licença Vitalícia
   continua com os dados e os direitos.
-- R$ 29,90 hoje é o preço **mensal do plano Premium**, que é opcional.
+- R$ 29,99 hoje é o preço **mensal do plano Premium**, que é opcional.
 - O app passou a oferecer conexão com bancos por Open Finance, no Premium.
   Quem não assina continua lançando à mão ou importando o extrato OFX.
 
@@ -38,8 +38,8 @@ não só "quanto tenho hoje?".
 ## Preço
 
 - Android: gratuito, sem prazo de teste ou mensalidade, com backup e recuperação.
-- Sync (opcional): R$ 14,90/mês ou R$ 149,90/ano, para usar em mais de um aparelho, compartilhar, acessar pelo navegador e integrar com Claude e ChatGPT.
-- Premium (opcional): R$ 29,90/mês ou R$ 238,80/ano (R$ 19,90/mês no anual), com tudo do Sync, Meu Assessor e Open Finance para até 2 bancos. Quem assina o Premium não paga o Sync junto.
+- Sync (opcional): R$ 14,99/mês ou R$ 149,99/ano, para usar em mais de um aparelho, compartilhar, acessar pelo navegador e integrar com Claude e ChatGPT.
+- Premium (opcional): R$ 29,99/mês ou R$ 239,99/ano (R$ 20,00/mês no anual), com tudo do Sync, Meu Assessor e Open Finance para até 2 bancos. Quem assina o Premium não paga o Sync junto.
 - Lançamentos pelo WhatsApp: em breve para Sync e Premium.
 - Ainda não existe app para iPhone; o acesso pelo navegador faz parte do Sync.
 
@@ -59,7 +59,7 @@ confirma e podem ser desfeitas por até 30 dias; o pagamento de fatura também
 exige a sua resposta dentro do app, e o LibMoney não envia dinheiro ao banco. Ele
 vê o saldo previsto de cada dia, o dia mais apertado, as faturas em aberto e o
 planejado x realizado por categoria.
-Recurso do Sync (R$ 14,90/mês ou R$ 149,90/ano).
+Recurso do Sync (R$ 14,99/mês ou R$ 149,99/ano).
 
 - LibMoney no Claude e no ChatGPT: https://libmoney.com.br/assistentes-de-ia
 - Como perguntar ao ChatGPT (ou ao Claude) quanto vai sobrar no fim do mês: https://libmoney.com.br/guias/como-perguntar-ao-chatgpt-quanto-sobra
