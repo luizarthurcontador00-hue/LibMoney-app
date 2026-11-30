@@ -56,10 +56,10 @@ publicados junto do site e definem, respectivamente, os cabeçalhos e as rotas.
 
 ## O APK não fica aqui
 
-Os botões de baixar apontam para o repositório público de download:
+Os botões de baixar apontam para a página do app na Google Play:
 
 ```
-https://github.com/luizarthurcontador00-hue/LibMoney-app/raw/main/libmoney.apk
+https://play.google.com/store/apps/details?id=com.libmoney.libmoney
 ```
 
 Já foi diferente, e custou caro: um binário de 68 MB republicado a cada

@@ -115,8 +115,8 @@
          "acceptedAnswer": {"@type": "Answer", "text": "No Android gratuito, você lança os valores à mão ou importa um extrato OFX. No Premium, você pode conectar até 2 bancos por Open Finance, com autorização no próprio banco. O LibMoney não pede nem guarda a senha do banco."}},
         {"@type": "Question", "name": "Tem para iPhone?",
          "acceptedAnswer": {"@type": "Answer", "text": "Ainda não. Hoje o aplicativo instalado é para Android. O acesso pelo navegador faz parte do Sync, que já pode ser assinado."}},
-        {"@type": "Question", "name": "Por que o Android avisa que é de fonte desconhecida?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Porque no momento o download é o arquivo direto, e não pela loja. É o aviso padrão do Android para qualquer app instalado assim. Estamos publicando na Google Play, e quando estiver no ar o botão passa a levar para lá."}}
+        {"@type": "Question", "name": "Como faço para instalar o LibMoney?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Toque em baixar para abrir a página do LibMoney na Google Play e siga as instruções de instalação."}}
       ]
     }
   ]
@@ -1099,8 +1099,8 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
       </p>
 
       <div class="acoes">
-        <!-- Um lugar só para trocar quando a Play Store existir. -->
-        <a class="botao" href="https://github.com/luizarthurcontador00-hue/LibMoney-app/raw/main/libmoney.apk">
+        <!-- Download disponível na Google Play. -->
+        <a class="botao" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" stroke="currentColor"
                   stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1116,15 +1116,6 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
         Sem mensalidade.
       </p>
 
-      <div class="aviso-navegador" id="avisoNavegador" hidden>
-        <b>Você abriu dentro de outro aplicativo.</b>
-        O navegador do WhatsApp e do Instagram não consegue instalar
-        aplicativos. Toque no botão abaixo para abrir no Chrome.
-        <span class="linha-botoes">
-          <a class="mini" id="irChrome" href="#">Abrir no Chrome</a>
-          <button class="mini" id="copiarLink" type="button">Copiar o link</button>
-        </span>
-      </div>
     </div>
 
     <!-- O cenário: o app de verdade num celular, inclinado em 3D. -->
@@ -1610,7 +1601,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7" stroke="#3F7A1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Backup na nuvem, com até sete cópias recentes</li>
         </ul>
-        <a class="botao-2" href="https://github.com/luizarthurcontador00-hue/LibMoney-app/raw/main/libmoney.apk">
+        <a class="botao-2" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">
           Baixar grátis para Android
         </a>
         <p class="miudo">Já tinha Licença Vitalícia? Seus dados e direitos continuam preservados.</p>
@@ -1802,11 +1793,8 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
         navegador faz parte do Sync, que já pode ser assinado.</p>
       </details>
       <details>
-        <summary>Por que o Android avisa que é de fonte desconhecida?<span class="mais">+</span></summary>
-        <p>Porque no momento o download é o arquivo direto, e não pela loja. É
-        o aviso padrão do Android para qualquer app instalado assim. Estamos
-        publicando na Google Play, e quando estiver no ar o botão passa a levar
-        para lá.</p>
+        <summary>Como faço para instalar o LibMoney?<span class="mais">+</span></summary>
+        <p>Toque em baixar para abrir a página do LibMoney na Google Play e siga as instruções de instalação.</p>
       </details>
       <div class="suporte-zap" style="margin-top:28px;text-align:center">
         <p><strong>Ainda tem dúvidas?</strong> Fale com o suporte, é uma pessoa
@@ -1827,7 +1815,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
       Baixe no Android, anote as próximas contas e confira o saldo de cada dia.
     </p>
     <div class="acoes rev" data-atraso="2">
-      <a class="botao" href="https://github.com/luizarthurcontador00-hue/LibMoney-app/raw/main/libmoney.apk">
+      <a class="botao" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" stroke="currentColor"
                 stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1910,7 +1898,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
 <div class="barra-fixa" id="barraFixa" aria-hidden="true">
   <span><b>Grátis no Android</b> · sem mensalidade</span>
   <a class="botao" id="barraFixaBotao" tabindex="-1"
-     href="https://github.com/luizarthurcontador00-hue/LibMoney-app/raw/main/libmoney.apk">Baixar</a>
+     href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar</a>
 </div>
 
 <script>
@@ -2089,44 +2077,6 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
     }).observe(chamadaFinal);
   }
 
-  /* ---- navegador embutido do WhatsApp / Instagram -----------------------
-     Esses navegadores não concluem o download de um APK nem entregam o
-     arquivo ao instalador do Android: a pessoa toca e nada acontece. Como é
-     justamente por mensagem que um app é compartilhado, o site precisa
-     reconhecer a situação e oferecer a saída, em vez de deixar quem chegou
-     achando que o app está quebrado.                                        */
-  var ua = navigator.userAgent || '';
-  var embutido = /wv|FBAN|FBAV|Instagram|Line\/|MicroMessenger|GSA\//.test(ua)
-    || (/Android/.test(ua) && /Version\/[\d.]+.*Chrome/.test(ua));
-  if (embutido) {
-    var aviso = document.getElementById('avisoNavegador');
-    aviso.hidden = false;
-    var botaoBarra = document.getElementById('barraFixaBotao');
-    if (botaoBarra) {
-      botaoBarra.href = '#';
-      botaoBarra.addEventListener('click', function (e) {
-        e.preventDefault();
-        aviso.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    }
-
-    // O esquema intent:// é a única forma no Android de mandar um endereço
-    // para o Chrome a partir de outro app. Sem o "package", o sistema
-    // reabriria o mesmo navegador embutido de onde viemos.
-    var url = location.href.split('#')[0];
-    document.getElementById('irChrome').href =
-      'intent://' + url.replace(/^https?:\/\//, '') +
-      '#Intent;scheme=https;package=com.android.chrome;end';
-
-    var copiar = document.getElementById('copiarLink');
-    copiar.addEventListener('click', function () {
-      navigator.clipboard.writeText(url).then(function () {
-        copiar.textContent = 'Link copiado';
-      }, function () {
-        copiar.textContent = url;
-      });
-    });
-  }
 })();
 </script>
 </body>

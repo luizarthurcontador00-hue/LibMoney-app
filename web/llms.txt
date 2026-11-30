@@ -46,7 +46,7 @@ não só "quanto tenho hoje?".
 ## Links
 
 - Site: https://libmoney.com.br/
-- Baixar para Android: https://github.com/luizarthurcontador00-hue/LibMoney-app/raw/main/libmoney.apk
+- Baixar para Android: https://play.google.com/store/apps/details?id=com.libmoney.libmoney
 - Usar no navegador: https://libmoney.com.br/app/
 - Privacidade: https://libmoney.com.br/privacidade
 - Termos: https://libmoney.com.br/termos
