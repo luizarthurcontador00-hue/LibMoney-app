@@ -110,7 +110,7 @@
 
 <div id="destino-nao-confiavel" style="display:none">
   <p>
-    Este pedido não veio do ChatGPT nem do Claude. Por segurança, ele foi
+    Este pedido não veio de um assistente autorizado (Claude, ChatGPT ou Meta AI). Por segurança, ele foi
     recusado.
   </p>
 </div>
@@ -187,7 +187,11 @@ var authorizationId = params.get('authorization_id');
 //   e https://apxml.com/posts/how-to-setup-oauth-chatgpt-connector
 // chat.openai.com aparece só em fluxos antigos de GPT Actions (não
 // conectores) e não em documentação atual do OAuth Server; não entra aqui.
-var HOSTS_CONFIAVEIS = ['claude.ai', 'chatgpt.com'];
+//   Meta AI / Muse: https://agent.meta.ai/api/hatch/oauth/callback — visto
+//   em 04/12/2026 no registro real do cliente (auth.oauth_clients), não em
+//   documentação. Entra só o host exato, e não meta.ai: o resto do domínio
+//   hospeda produtos que não são o conector.
+var HOSTS_CONFIAVEIS = ['claude.ai', 'chatgpt.com', 'agent.meta.ai'];
 
 function hostConfiavel(host) {
   host = host.toLowerCase();
