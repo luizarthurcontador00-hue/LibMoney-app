@@ -240835,7 +240835,8 @@ case 15:p=14
 e=o.pop()
 l=A.am(e)
 if(l instanceof A.lG){m=l
-if(m.b!=="40001")throw e
+l=m.b
+if(!(l==="PT409"||l==="40001"))throw e
 $.ajO().sA("Outra pessoa alterou um lan\xe7amento. Sua edi\xe7\xe3o continua neste aparelho; confira antes de tentar novamente.")
 s=1
 break}else throw e
@@ -240927,31 +240928,31 @@ break
 case 1:return A.f(q,r)}})
 return A.h($async$JD,r)},
 qn(a){return this.btX(a)},
-btX(a){var s=0,r=A.i(t.ym),q,p=2,o=[],n=[],m=this,l,k,j,i,h,g,f,e,d
-var $async$qn=A.d(function(b,c){if(b===1){o.push(c)
-s=p}for(;;)switch(s){case 0:g=m.c.$0()
+btX(a){var s=0,r=A.i(t.ym),q,p=2,o=[],n=[],m=this,l,k,j,i,h,g,f,e,d,c
+var $async$qn=A.d(function(b,a0){if(b===1){o.push(a0)
+s=p}for(;;)switch(s){case 0:f=m.c.$0()
 p=4
 s=7
 return A.b(m.pC(a),$async$qn)
 case 7:i=$.at()
 s=8
 return A.b(i.ga8(),$async$qn)
-case 8:l=c
+case 8:l=a0
 s=9
 return A.b(l.c5("PRAGMA query_only = ON"),$async$qn)
 case 9:s=10
 return A.b(i.a3e(l),$async$qn)
-case 10:k=c
+case 10:k=a0
 p=11
 s=a.d==="editar"?14:15
 break
-case 14:e=k
-d=a
+case 14:d=k
+c=a
 s=17
 return A.b(m.yQ(k),$async$qn)
 case 17:s=16
-return A.b(m.mW(e,d,c,g),$async$qn)
-case 16:case 15:m.Px(g)
+return A.b(m.mW(d,c,a0,f),$async$qn)
+case 16:case 15:m.Px(f)
 s=18
 return A.b(m.qx(k,a),$async$qn)
 case 18:n.push(13)
@@ -240976,13 +240977,15 @@ p=2
 s=6
 break
 case 4:p=3
-f=o.pop()
-j=A.am(f)
+e=o.pop()
+j=A.am(e)
 if(!(j instanceof A.h9))i=j instanceof A.lG&&j.b==="42501"
 else i=!0
 if(i){i=$.cUZ
 if(i!=null)i.$0()}i=$.ajO()
-i.sA(j instanceof A.lG&&j.b==="40001"?"Outra pessoa alterou este lan\xe7amento. Sua edi\xe7\xe3o continua neste aparelho; confira antes de tentar novamente.":"N\xe3o foi poss\xedvel conferir o acesso a este perfil. Volte ao seu perfil e abra novamente.")
+if(j instanceof A.lG){g=j.b
+g=g==="PT409"||g==="40001"}else g=!1
+i.sA(g?"Outra pessoa alterou este lan\xe7amento. Sua edi\xe7\xe3o continua neste aparelho; confira antes de tentar novamente.":"N\xe3o foi poss\xedvel conferir o acesso a este perfil. Volte ao seu perfil e abra novamente.")
 q=new A.kY(!1,i.a,new A.Y(Date.now(),0,!1),!1,!1)
 s=1
 break
@@ -241119,7 +241122,8 @@ k=A.am(i)
 s=k instanceof A.lG?8:10
 break
 case 8:m=k
-s=m.b==="40001"?11:12
+k=m.b
+s=k==="PT409"||k==="40001"?11:12
 break
 case 11:s=13
 return A.b(n.b.$0().eF(A.X(b.h(0,"p_tabela"))).p7().fD("user_id",a.b).fD("id",A.X(b.h(0,"p_id"))).Nb(0),$async$I3)
