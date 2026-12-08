@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veja como o seu dinheiro vai se comportar | LibMoney</title>
+<meta name="description" content="Informe saldo, renda e despesas e veja o saldo previsto dia a dia, o dia mais apertado, quanto vai para contas fixas e para o dia a dia. Grátis e sem cadastro.">
+<meta name="theme-color" content="#F9FCF4">
+<link rel="canonical" href="https://libmoney.com.br/calculadora">
+<meta property="og:title" content="Veja como o seu dinheiro vai se comportar">
+<meta property="og:description" content="Calculadora grátis: quanto do salário vai para contas fixas, para o dia a dia e o que sobra.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://libmoney.com.br/calculadora">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="LibMoney">
+<meta property="og:image" content="https://libmoney.com.br/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/fontes/plex/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/calc/estilo.css">
+<link rel="stylesheet" href="/calc/guia.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Veja como o seu dinheiro vai se comportar",
+  "url": "https://libmoney.com.br/calculadora",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Qualquer navegador",
+  "inLanguage": "pt-BR",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"},
+  "publisher": {"@type": "Organization", "name": "LibMoney", "url": "https://libmoney.com.br/"}
+}
+</script>
+
+<style>
+/* Fixas e variáveis precisam de cores que não sejam as de "bom" e "ruim":
+   o verde fica para o que sobra e o vermelho para o que falta. Roxo e âmbar
+   não carregam julgamento, e a página não quer julgar o gasto de ninguém. */
+:root{--fixa:#6C4FD8;--variavel:#E59412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fixa:#A893FF;--variavel:#F5B547}}
+:root[data-theme="dark"]{--fixa:#A893FF;--variavel:#F5B547}
+
+.calc{max-width:742px;margin:0 auto;padding:clamp(36px,5vw,64px) 16px clamp(64px,8vw,96px)}
+.calc h1{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+.calc h1 em{font-style:normal;background:var(--verde-titulo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calc .linha-fina{font-size:18.5px;line-height:1.55;color:var(--ink-soft);margin:8px 0 16px}
+.selo{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--brand-word);
+      background:var(--brand-soft);padding:7px 14px;border-radius:999px;margin-bottom:28px}
+
+.etapa{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-g);
+       box-shadow:var(--sombra-1);padding:22px clamp(16px,3vw,26px);margin-bottom:18px}
+.etapa-topo{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.etapa-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand-word);
+         display:grid;place-items:center;font-family:var(--f-titulo),sans-serif;font-weight:800;font-size:16px}
+.etapa h2{font-size:22px}
+.etapa .ajuda{color:var(--ink-soft);font-size:15px;margin:2px 0 16px 42px}
+
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campo{display:block;font-size:13px;font-weight:800;margin:0 0 6px}
+.entrada{width:100%;padding:12px 13px;border:1.5px solid var(--line-strong);border-radius:14px;font-size:16px;
+         font-family:inherit;background:var(--surface);color:var(--ink);min-width:0}
+.entrada::placeholder{color:var(--ink-faint)}
+.entrada:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.entrada.erro{border-color:var(--down)}
+.moeda{position:relative}
+.moeda::before{content:"R$";position:absolute;left:13px;top:50%;transform:translateY(-50%);
+               color:var(--ink-faint);font-weight:700;font-size:15px;pointer-events:none}
+.moeda .entrada{padding-left:40px}
+.vence{position:relative}
+.vence::before{content:"dia";position:absolute;left:11px;top:50%;transform:translateY(-50%);
+               color:var(--ink-faint);font-weight:700;font-size:13px;pointer-events:none}
+.vence .entrada{padding-left:36px;padding-right:6px}
+
+.sugestoes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--ground);
+      border:1px solid var(--line-strong);border-radius:999px;padding:7px 13px;cursor:pointer;
+      transition:border-color .15s ease,background .15s ease}
+.chip:hover{border-color:var(--brand)}
+.chip::before{content:"+ ";color:var(--brand-word)}
+.chip[hidden]{display:none}
+
+.linhas{display:grid;gap:10px}
+.linha{display:grid;grid-template-columns:1fr 130px 40px;gap:8px;align-items:center}
+.linha.com-dia{grid-template-columns:1fr 130px 92px 40px}
+.tirar{width:40px;height:40px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);
+       color:var(--ink-soft);font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
+.tirar:hover{border-color:var(--down);color:var(--down-word)}
+.cabeca-linhas{display:grid;grid-template-columns:1fr 130px 40px;gap:8px;font-size:12px;font-weight:800;
+               color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase;margin-bottom:-2px}
+.cabeca-linhas.com-dia{grid-template-columns:1fr 130px 92px 40px}
+.mais{margin-top:12px;background:none;border:0;padding:6px 0;font-family:inherit;font-size:15px;font-weight:800;
+      color:var(--brand-word);cursor:pointer}
+.total-etapa{display:flex;justify-content:space-between;border-top:1px dashed var(--line-strong);
+             margin-top:14px;padding-top:12px;font-weight:800}
+.total-etapa .num{font-size:19px}
+.vazio{color:var(--ink-faint);font-size:15px;padding:4px 0}
+
+.acao{display:flex;flex-direction:column;align-items:center;gap:10px;margin:28px 0 8px}
+.acao .botao{width:100%;max-width:380px}
+.acao .recado{margin:0;width:100%;max-width:380px;text-align:center}
+
+/* ---------- Relatório ---------- */
+.relatorio{margin-top:40px;scroll-margin-top:84px}
+.relatorio[hidden]{display:none}
+.relatorio h2.grande{font-size:clamp(24px,4vw,32px);margin-bottom:14px;text-wrap:balance}
+.frase{font-size:17px;color:var(--ink-soft);line-height:1.6;margin:0 0 18px}
+.frase b{color:var(--ink)}
+
+/* Veredito: resposta primeiro, em uma frase */
+.veredito{background:var(--up-soft);border:1.5px solid var(--brand);border-radius:var(--raio-g);padding:18px clamp(16px,3vw,24px);margin-bottom:12px}
+.veredito.alerta{background:var(--down-soft);border-color:var(--down)}
+.veredito-frase{margin:0;font-family:var(--f-titulo),sans-serif;font-size:clamp(20px,3.6vw,27px);font-weight:800;line-height:1.3;color:var(--ink);text-wrap:balance;font-variant-numeric:tabular-nums}
+.veredito.alerta .veredito-frase strong{color:var(--down-word)}
+.veredito:not(.alerta) .veredito-frase strong{color:var(--brand-word)}
+.veredito-sub{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.aviso-gasto{font-size:14px;line-height:1.5;color:var(--ink);background:var(--warn-soft);border:1px solid var(--warn);border-radius:16px;padding:11px 14px;margin:0 0 18px}
+.aviso-gasto[hidden]{display:none}
+.aviso-gasto a{display:inline-block;font-weight:800;color:var(--brand-word);margin-left:4px;text-decoration:underline;text-underline-offset:3px}
+
+/* Painel principal: 4 passos + gráfico lado a lado no computador */
+.explicacao-wrap{width:min(1120px,calc(100vw - 32px));margin:18px 0 22px calc((100% - min(1120px,calc(100vw - 32px)))/2)}
+.explicacao-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.painel-graf,.painel-passos{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-g);box-shadow:var(--sombra-1);padding:clamp(14px,2.4vw,22px);min-width:0}
+.painel-graf-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;margin-bottom:6px}
+.painel-graf-titulo{font-size:18px;margin:0}
+.marcado{margin:0;font-size:13.5px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.grafico{width:100%;height:auto;display:block;margin:4px 0 2px;overflow:visible;cursor:pointer;touch-action:manipulation}
+.grafico text{font-family:var(--f-texto),sans-serif;font-size:12px;fill:var(--ink-soft);font-weight:700}
+.grafico .rot-min{font-family:var(--f-titulo),sans-serif;font-size:13px;font-weight:800;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.grafico .mk{transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.grafico .faixa-passo{transition:opacity .2s ease}
+.graf-dica{margin:6px 0 0;font-size:13px;color:var(--ink-soft)}
+
+/* Passos (celular: 1 passo + Anterior/Próximo; computador: os 4 visíveis e clicáveis) */
+.passos-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.passos-cab h3{font-size:18px;margin:0}
+.passos-conta{font-size:13px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.passos-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.passo-btn{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--ground);border:1.5px solid var(--line);border-radius:18px;padding:13px 15px;cursor:pointer;display:grid;gap:6px;transition:border-color .18s ease,background-color .18s ease;touch-action:manipulation}
+.passo-btn:hover{border-color:var(--brand)}
+.passo-btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.passo-btn[aria-current="step"]{background:var(--brand-soft);border-color:var(--brand)}
+.passo-btn.alerta[aria-current="step"]{background:var(--down-soft);border-color:var(--down)}
+.passo-topo{display:flex;align-items:center;gap:10px;min-width:0}
+.passo-num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line-strong);color:var(--ink);display:grid;place-items:center;font-family:var(--f-titulo),sans-serif;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.passo-btn[aria-current="step"] .passo-num{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.passo-btn.alerta[aria-current="step"] .passo-num{background:var(--down-word);border-color:var(--down-word);color:#FFFFFF}
+.passo-titulo{font-family:var(--f-titulo),sans-serif;font-weight:800;font-size:16px;line-height:1.25;flex:1;min-width:0}
+.passo-valor{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.passo-valor.vermelho{color:var(--down-word)}
+.passo-valor.verde{color:var(--brand-word)}
+.passo-texto{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft);overflow-wrap:anywhere}
+.passo-texto b{color:var(--ink)}
+.passo-texto b.n{white-space:nowrap}
+
+.passos-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ctl{font:inherit;font-size:14.5px;font-weight:800;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:border-color .15s ease,background-color .15s ease}
+.ctl:hover:not(:disabled){border-color:var(--brand)}
+.ctl:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ctl:disabled{opacity:.45;cursor:not-allowed}
+.ctl-prim{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.ctl-prim:hover:not(:disabled){filter:brightness(.96)}
+.passos-acoes{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-top:10px}
+.link-acao{font:inherit;font-size:14px;font-weight:800;color:var(--brand-word);background:none;border:0;padding:8px 2px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
+.link-acao:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Fluxo dia por dia */
+.cartao-fluxo{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-g);box-shadow:var(--sombra-1);padding:clamp(16px,3vw,22px);margin-bottom:26px}
+.cartao-fluxo h3{font-size:19px;margin:0 0 4px}
+.cartao-fluxo .sub{color:var(--ink-soft);font-size:14px;margin:0 0 12px}
+.fluxo{max-height:360px;overflow-y:auto;position:relative;border-bottom:1px solid var(--line)}
+.fluxo:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.fluxo-cab,.fluxo summary{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 14px;gap:6px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}
+.fluxo-cab{font-size:12px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;padding:0 4px 6px;border-bottom:1px solid var(--line)}
+.fluxo-cab::after{content:""}
+.fluxo-cab span:first-child,.fluxo summary>span:first-child{text-align:left}
+.fluxo h4{font-size:14px;margin:12px 0 4px;padding:0 4px}
+.fluxo h4::first-letter{text-transform:uppercase}
+.fluxo summary{cursor:pointer;list-style:none;padding:9px 4px;min-height:44px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;border-radius:10px;transition:background-color .15s ease}
+.fluxo summary::-webkit-details-marker{display:none}
+.fluxo summary::after{content:"›";color:var(--ink-faint);font-size:18px;text-align:center}
+.fluxo details[open] summary::after{transform:rotate(90deg)}
+.fluxo details.sel summary{background:var(--brand-soft)}
+.fluxo details.sel.neg summary{background:var(--down-soft)}
+.fluxo small{display:block;font-size:11px;font-weight:700;color:var(--ink-soft)}
+.fluxo small.dia-a-dia{color:var(--fixa);font-weight:800}
+.fluxo .vermelho{color:var(--down-word)}
+.fluxo .verde{color:var(--brand-word)}
+.fluxo ul{list-style:none;margin:0;padding:8px 10px;background:var(--ground);border-radius:0 0 10px 10px;font-size:13.5px;display:grid;gap:5px}
+.fluxo li{display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+.fluxo li .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag-var{color:var(--fixa);font-weight:800;margin-right:4px}
+.legenda{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0;line-height:1.5}
+
+/* Resumo do mês inteiro (menor e depois do fluxo) */
+.resumo-mensal{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-g);box-shadow:var(--sombra-1);padding:clamp(18px,3vw,24px);margin-bottom:18px}
+.resumo-mensal h3{font-size:20px;margin:0 0 6px}
+.resumo-mensal .frase{font-size:15.5px;margin-bottom:14px}
+.barra-total{display:flex;height:18px;border-radius:999px;overflow:hidden;background:var(--line);gap:3px;margin:6px 0 14px}
+.barra-total span{display:block;height:100%;min-width:4px}
+.cor-fixa{background:var(--fixa)} .cor-var{background:var(--variavel)}
+.cor-sobra{background:var(--brand)} .cor-falta{background:var(--down)}
+
+.blocos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bloco{background:var(--ground);border:1px solid var(--line);border-radius:var(--raio);padding:12px 14px}
+.bloco .rot{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--ink-soft)}
+.bloco .rot i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.bloco .pct{font-family:var(--f-titulo),sans-serif;font-weight:800;font-size:26px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.bloco .val{font-size:14px;color:var(--ink-soft);font-weight:700;font-variant-numeric:tabular-nums}
+.bloco.falta .pct{color:var(--down-word)}
+
+.cartao{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-g);box-shadow:var(--sombra-1);
+        padding:20px clamp(16px,3vw,24px);margin-bottom:18px}
+.cartao h3{font-size:20px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.cartao h3 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.cartao .sub{color:var(--ink-soft);font-size:14.5px;margin-bottom:14px}
+.top{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.top li{display:grid;gap:5px}
+.top .l1{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.top .l1 .num{white-space:nowrap}
+.top .trilho{height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.top .trilho span{display:block;height:100%;border-radius:999px}
+.top .l2{font-size:13.5px;color:var(--ink-soft);font-weight:700}
+.resto{font-size:14px;color:var(--ink-soft);margin-top:12px;font-weight:700}
+
+#levar[hidden]{display:none}
+.antes{font-size:15px;line-height:1.5;margin:-14px 0 24px;color:var(--ink-soft)}
+.antes b{color:var(--ink)}
+.linha.variavel{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.linha .gasto{grid-column:1 / -1;display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.linha .gasto .moeda{display:block}
+.linha .gasto .entrada{width:100%}
+.linha .gasto .entrada::placeholder{font-size:13px}
+.plano-ind .conta{color:var(--ink)}
+.plano-ind{scroll-margin-top:84px}
+.plano-ind .conta b{overflow-wrap:anywhere}
+.plano-ind .levar-consent{margin:0 0 12px;font-size:14px}
+.plano-ind .links>.botao,.plano-ind .links>.botao-2{flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;text-align:center;font-family:inherit;cursor:pointer}
+.plano-ind .links>.botao:disabled{opacity:.55;cursor:wait}
+.plano-ind .g{display:inline-flex;flex:none;padding:3px;border-radius:999px;background:#fff}
+.plano-ind .outras{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+.plano-ind .outras .levar-link{display:inline-flex;align-items:center;text-align:left}
+.plano-ind .recado:empty{display:none}
+.plano-ind .recado.info{display:block;color:var(--ink);background:var(--brand-soft);border:1px solid var(--brand);border-radius:12px;padding:10px 12px}
+.plano-ind .recado{margin:0 0 12px}
+.plano-ind .nota{font-size:13.5px;margin:8px 0 0}
+.plano-ind :is(.botao,.botao-2,.levar-link,input):focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#t-organizar{scroll-margin-top:84px}
+#t-fluxo:focus,#t-organizar:focus,#r-plano:focus{outline:none}
+
+/* No celular, modo passo a passo mostra só o passo ativo (exceto se "ver todos" ou movimento reduzido) */
+@media (max-width:859px){
+  .explicacao-wrap{width:100%;margin:16px 0 20px}
+  .painel-passos:not(.todos) .passo-item{grid-area:1 / 1;min-width:0}
+  .painel-passos:not(.todos) .passo-item:not(.ativo){visibility:hidden}
+  .painel-passos.todos .passos-nav{display:none}
+}
+@media (min-width:860px){
+  .explicacao-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px}
+  .painel-passos{order:1}
+  .painel-graf{order:2;position:sticky;top:84px}
+  .passos-nav{display:flex;justify-content:flex-start}
+  .passos-nav .ctl{flex:0 0 auto;padding:0 18px}
+  #p-todos{display:none}
+}
+@media (max-width:420px){
+  .fluxo-cab,.fluxo summary{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 12px;gap:4px;font-size:12px}
+  .fluxo-cab{font-size:11px}
+  .fluxo small{font-size:10px}
+  .passo-topo{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  .grafico .mk,.grafico .faixa-passo,.passo-btn,.fluxo summary,.ctl{transition:none}
+}
+
+.pergunta{border:0;padding:0;margin:0 0 16px;min-width:0}
+.pergunta legend{font-weight:800;margin-bottom:8px;padding:0}
+.pergunta label{display:flex;gap:10px;align-items:center;min-height:44px;padding:9px 12px;border:1.5px solid var(--line-strong);border-radius:14px;margin-bottom:6px;cursor:pointer;font-size:15px}
+.pergunta label:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.pergunta input{flex:none;width:18px;height:18px;accent-color:var(--brand)}
+.pergunta.erro legend{color:var(--down-word)}
+#organizar>.botao{width:100%;font-family:inherit}
+.plano-ind{margin-top:16px;border:2px solid var(--brand);border-radius:18px;padding:16px;line-height:1.55}
+.plano-ind h4{font-size:22px;margin:0 0 2px}
+.plano-ind .preco{font-weight:800;margin:0 0 10px}
+.plano-ind ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
+.plano-ind p{margin:0 0 10px;font-size:14.5px;color:var(--ink-soft)}
+.plano-ind .links{display:flex;flex-wrap:wrap;gap:10px}
+
+.compartilhar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.compartilhar .recado{flex-basis:100%;margin-top:0}
+/* .botao-2 nasceu para links; num <button> o navegador põe a fonte dele. */
+.compartilhar .botao-2{font-family:inherit;cursor:pointer}
+.selo{border-radius:16px}
+
+/* ---------- Etapa Fase 2: Levar para o LibMoney ---------- */
+.levar-card{background:var(--surface);border:1.5px solid var(--brand);border-radius:var(--raio-g);box-shadow:var(--sombra-1);
+            padding:clamp(20px,3.5vw,28px);margin-top:26px;scroll-margin-top:84px}
+.levar-card h2{font-size:clamp(22px,3.8vw,28px);margin:0 0 8px;text-wrap:balance}
+.levar-intro{font-size:15.5px;line-height:1.55;color:var(--ink-soft);margin:0 0 14px}
+.levar-badge-teste{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#855318;
+                   background:var(--warn-soft);border:1px solid var(--warn);border-radius:999px;padding:5px 12px;margin:0 0 14px}
+.levar-badge-teste[hidden]{display:none}
+.levar-consent{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:12px 14px;margin:0 0 18px;
+               background:var(--ground);border:1.5px solid var(--line-strong);border-radius:16px;cursor:pointer;
+               font-size:14.5px;line-height:1.5;color:var(--ink);transition:border-color .15s ease,background-color .15s ease}
+.levar-consent:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.levar-consent.erro{border-color:var(--down);background:var(--down-soft)}
+.levar-consent input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--brand);cursor:pointer}
+.levar-consent a{color:var(--brand-word);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.levar-google{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;
+              font-family:inherit;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.levar-google:focus-visible,.levar-link:focus-visible,.levar-card .botao:focus-visible,.levar-card .botao-2:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.levar-ou{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+.levar-ou::before,.levar-ou::after{content:"";flex:1;border-top:1px solid var(--line-strong)}
+.levar-campos{display:grid;gap:12px;margin-bottom:16px}
+.levar-campos [hidden]{display:none}
+.levar-logado{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+              padding:12px 14px;margin:0 0 16px;background:var(--brand-soft);border:1px solid var(--brand);
+              border-radius:14px;font-size:14.5px;color:var(--ink)}
+.levar-logado[hidden]{display:none}
+.levar-logado b{overflow-wrap:anywhere}
+.levar-form .botao{width:100%;font-family:inherit;cursor:pointer;min-height:48px;transition:filter .15s ease,opacity .15s ease}
+.levar-form .botao:disabled,.levar-google:disabled{opacity:.55;cursor:not-allowed}
+.levar-alternativas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:12px}
+.levar-link{background:none;border:0;padding:8px 4px;min-height:44px;font:inherit;font-size:14px;font-weight:800;
+            color:var(--brand-word);text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}
+.levar-link[hidden]{display:none}
+.levar-sucesso{background:var(--up-soft);border:1.5px solid var(--brand);border-radius:18px;padding:18px clamp(14px,3vw,22px)}
+.levar-sucesso[hidden]{display:none}
+.levar-sucesso:focus{outline:none}
+.levar-sucesso h3{font-size:20px;margin:0 0 8px;color:var(--brand-word)}
+.levar-sucesso p{margin:0 0 12px;font-size:15px;line-height:1.55;color:var(--ink)}
+.levar-aviso-v81{background:var(--surface);border:1px solid var(--warn);border-radius:14px;padding:12px 14px;
+                 margin:12px 0 16px;font-size:14px;line-height:1.55;color:var(--ink)}
+.levar-acoes-app{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.levar-acoes-app a{text-decoration:none}
+.levar-nota-retencao{font-size:13.5px;line-height:1.5;color:var(--ink-soft);margin:14px 0 0}
+.levar-card .recado{margin-top:12px}
+.recado[hidden]{display:none}
+.levar-card .recado.info{color:var(--ink);background:var(--brand-soft);border:1px solid var(--brand);border-radius:12px;padding:10px 12px}
+.levar-logado-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.levar-link.levar-perigo{color:var(--down-word)}
+.levar-confirmar{margin-top:14px;padding:16px;background:var(--down-soft);border:1.5px solid var(--down-word);border-radius:16px;color:var(--ink)}
+.levar-confirmar[hidden]{display:none}
+.levar-confirmar-titulo{margin:0 0 6px;font-size:15.5px;font-weight:800;color:var(--down-word)}
+.levar-confirmar p{margin:0 0 12px;font-size:14.5px;line-height:1.5}
+.levar-confirmar-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.botao-perigo{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;
+              background:var(--down-word);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;touch-action:manipulation;
+              transition:filter .15s ease,opacity .15s ease}
+.botao-perigo:hover:not(:disabled){filter:brightness(.92)}
+.botao-perigo:disabled{opacity:.55;cursor:not-allowed}
+.botao-perigo:focus-visible{outline:3px solid var(--down-word);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .levar-consent,.levar-google,.levar-form .botao,.botao-perigo{transition:none}
+}
+
+@media (max-width:560px){
+  .grade2{grid-template-columns:1fr}
+  .blocos{grid-template-columns:1fr}
+  .bloco{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .bloco .pct{font-size:28px;margin:0}
+  .bloco .rot{flex-basis:100%}
+  .linha,.cabeca-linhas{grid-template-columns:1fr 112px 40px}
+  /* Quatro colunas em 343px deixam o nome com seis letras ("Condom"). A
+     conta fixa ganha uma linha só para o nome, e valor e dia vão embaixo. */
+  .cabeca-linhas.com-dia{display:none}
+  .linha.com-dia{grid-template-columns:1fr 92px 40px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .linha.com-dia > [data-c="nome"]{grid-column:1 / -1}
+  .etapa .ajuda{margin-left:0}
+}
+</style>
+<link rel="stylesheet" href="/letras.css">
+<link rel="stylesheet" href="/calc/cores-app.css">
+</head>
+<body>
+<a class="pular" href="#calculadora">Pular para a calculadora</a>
+
+<header class="doc-topo">
+  <div class="env">
+    <a class="marca" href="/">
+      <svg width="24" height="24" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><mask id="logo-g"><circle cx="100" cy="100" r="92" fill="#fff"/>
+          <path d="M 100,-14.4 A 59.7168,59.7168 0 0 1 100,100 A 59.7168,59.7168 0 0 0 100,214.4" fill="none" stroke="#000" stroke-width="28" stroke-linecap="round" transform="rotate(28 100 100)"/></mask></defs>
+        <circle cx="100" cy="100" r="92" fill="var(--brand)" mask="url(#logo-g)"/>
+      </svg>
+      LibMoney
+    </a>
+    <a class="volta" href="/guias/">Guias</a>
+  </div>
+</header>
+
+<main class="calc" id="calculadora">
+  <h1>Veja como o seu dinheiro <em>vai se comportar</em></h1>
+  <p class="recado info" id="saiu-aviso" role="status" hidden></p>
+  <p class="linha-fina">Conte quanto você recebe, quando recebe e com o que gasta. Depois veja como o seu saldo deve se comportar dia a dia, com cada parte explicada.</p>
+  <div class="selo">Enquanto você simula, os dados ficam só neste navegador. Eles só vão para o servidor se você escolher levar para a sua conta.</div>
+  <p class="antes"><b>Sobre levar para o app:</b> ao terminar a simulação, você pode criar conta ou entrar e salvar este rascunho. A importação automática entra na versão 81 do app Android (ainda não lançada).</p>
+
+  <section class="etapa" aria-labelledby="t-saldo">
+    <h2 id="t-saldo">Quanto você tem hoje?</h2>
+    <p class="ajuda" style="margin-left:0">Informe o saldo atual das suas contas. Ele é o ponto de partida da simulação.</p>
+    <label class="campo" for="saldo">Saldo atual</label>
+    <div class="moeda"><input class="entrada num" id="saldo" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-describedby="saldo-ajuda"></div>
+    <p class="ajuda" id="saldo-ajuda" style="margin:8px 0 0">Use zero se não houver saldo. Para saldo negativo, coloque o sinal de menos. O que cai ou vence hoje é contado a partir de amanhã: não deixe esse valor repetido no saldo.</p>
+  </section>
+
+  <!-- 1. Renda -->
+  <section class="etapa" aria-labelledby="t-renda">
+    <div class="etapa-topo"><span class="etapa-n">1</span><h2 id="t-renda">Sua renda</h2></div>
+    <p class="ajuda">O que cai na sua conta por mês, já com os descontos.</p>
+    <div class="grade2">
+      <div>
+        <label class="campo" for="renda">Quanto você recebe por mês</label>
+        <div class="moeda"><input class="entrada num" id="renda" inputmode="decimal" placeholder="4.500,00" autocomplete="off"></div>
+      </div>
+      <div>
+        <label class="campo" for="dia">Em que dia do mês você recebe</label>
+        <input class="entrada num" id="dia" type="number" inputmode="numeric" min="1" max="31" placeholder="5">
+      </div>
+    </div>
+    <p class="ajuda" style="margin:16px 0 8px">Tem outras receitas mensais? Adicione cada uma com o dia em que entra.</p>
+    <div class="linhas" id="lin-receitas"></div>
+    <button type="button" class="mais" data-add="receitas">+ Outra receita</button>
+  </section>
+
+  <!-- 2. Fixas -->
+  <section class="etapa" aria-labelledby="t-fixas">
+    <div class="etapa-topo"><span class="etapa-n">2</span><h2 id="t-fixas">Despesas fixas</h2></div>
+    <p class="ajuda">Contas que chegam todo mês com valor parecido, como aluguel, internet ou escola. Toque numa sugestão ou escreva a sua.</p>
+    <div class="sugestoes" id="sug-fixas"></div>
+    <div class="cabeca-linhas com-dia" id="cab-fixas" hidden><span>Conta</span><span>Valor</span><span>Vence</span><span></span></div>
+    <div class="linhas" id="lin-fixas"></div>
+    <button type="button" class="mais" data-add="fixas">+ Outra conta fixa</button>
+    <div class="total-etapa"><span>Total das fixas</span><span class="num" id="tot-fixas">R$ 0,00</span></div>
+  </section>
+
+  <!-- 3. Variáveis -->
+  <section class="etapa" aria-labelledby="t-var">
+    <div class="etapa-topo"><span class="etapa-n">3</span><h2 id="t-var">Despesas do dia a dia</h2></div>
+    <p class="ajuda">Gastos que mudam de um mês para o outro, como mercado, delivery e transporte. Eles não têm dia certo: informe só quanto costuma gastar por mês. O valor é dividido pelos dias, como no fluxo do app.</p>
+    <div class="sugestoes" id="sug-var"></div>
+    <p class="ajuda pergunta-gasto" style="margin-left:0"><b>Quanto você já gastou no dia a dia este mês?</b> Opcional: preencha em cada gasto. Só o que falta é dividido pelos dias restantes. A fatura do cartão não entra nesta simulação; se ela vence no período, coloque como conta fixa.</p>
+    <div class="cabeca-linhas" id="cab-var" hidden><span>Gasto</span><span>Por mês</span><span></span></div>
+    <div class="linhas" id="lin-var"></div>
+    <button type="button" class="mais" data-add="var">+ Outro gasto</button>
+    <div class="total-etapa"><span>Total do dia a dia</span><span class="num" id="tot-var">R$ 0,00</span></div>
+  </section>
+
+  <div class="acao">
+    <button type="button" class="botao" id="calcular">Veja como o seu dinheiro vai se comportar</button>
+    <div class="recado" id="recado" role="alert"></div>
+  </div>
+
+  <!-- Relatório -->
+  <section class="relatorio" id="relatorio" hidden>
+    <h2 class="grande" id="t-fluxo" tabindex="-1">Seu resultado</h2>
+
+    <div class="veredito" id="r-veredito">
+      <p class="veredito-frase" id="r-veredito-frase"></p>
+      <p class="veredito-sub" id="r-sub-mes"></p>
+    </div>
+    <p class="aviso-gasto" id="r-sem-gasto" hidden></p>
+
+    <div class="explicacao-wrap" id="explicacao-wrap">
+      <div class="explicacao-grid">
+        <div class="painel-graf">
+          <div class="painel-graf-topo">
+            <h3 class="painel-graf-titulo">Saldo dia a dia</h3>
+            <p class="marcado" id="r-marcado" aria-live="off"></p>
+          </div>
+          <svg class="grafico" id="r-grafico" viewBox="0 0 640 230" role="img"></svg>
+          <p class="graf-dica">Toque em qualquer ponto do gráfico ou num dia abaixo para ver o detalhe.</p>
+        </div>
+
+        <div class="painel-passos" id="painel-passos">
+          <div class="passos-cab">
+            <h3>Entenda em 4 passos</h3>
+            <span class="passos-conta" id="p-conta">Passo 1 de 4</span>
+          </div>
+          <ol class="passos-lista" id="r-passos"></ol>
+          <div class="passos-nav" role="group" aria-label="Navegação pelos 4 passos">
+            <button type="button" class="ctl" id="p-ant">Anterior</button>
+            <button type="button" class="ctl ctl-prim" id="p-prox">Próximo</button>
+          </div>
+          <div class="passos-acoes">
+            <button type="button" class="link-acao" id="p-todos">Ver os 4 passos juntos</button>
+            <button type="button" class="link-acao" id="p-plano">Ir para o plano indicado</button>
+          </div>
+          <p class="so-leitor" id="p-aviso" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cartao-fluxo">
+      <h3>Fluxo dia por dia</h3>
+      <p class="sub">Toque em um dia para abrir o que entra e o que sai.</p>
+      <div class="fluxo-cab" aria-hidden="true"><span>Dia</span><span>Entradas</span><span>Saídas</span><span>Saldo</span></div>
+      <div class="fluxo" id="r-fluxo" tabindex="0" role="region" aria-label="Fluxo dia por dia"></div>
+      <p class="legenda">Valores marcados como <b class="tag-var">dia a dia</b> são a estimativa diária dos seus gastos variáveis já descontada do saldo. Saldo em vermelho: zerado ou negativo.</p>
+    </div>
+
+    <div class="resumo-mensal">
+      <h3 id="r-titulo"></h3>
+      <p class="frase" id="r-frase"></p>
+      <div class="barra-total" id="r-barra" aria-hidden="true"></div>
+      <div class="blocos" id="r-blocos"></div>
+    </div>
+
+    <div class="cartao">
+      <h3><i class="cor-fixa"></i>As contas fixas que mais pesam</h3>
+      <p class="sub">Quanto cada uma leva da sua renda.</p>
+      <ol class="top" id="r-top-fixas"></ol>
+      <p class="resto" id="r-resto-fixas"></p>
+    </div>
+
+    <div class="cartao">
+      <h3><i class="cor-var"></i>Os gastos do dia a dia que mais pesam</h3>
+      <p class="sub">Quanto cada um leva da sua renda.</p>
+      <ol class="top" id="r-top-var"></ol>
+      <p class="resto" id="r-resto-var"></p>
+    </div>
+
+    <div class="cartao" id="organizar">
+      <h3 id="t-organizar" tabindex="-1">Como você quer organizar suas finanças?</h3>
+      <p class="sub">Cinco perguntas rápidas para indicar um plano. As respostas não são salvas nem enviadas.</p>
+        <fieldset class="pergunta" data-q="tempo"><legend>Quanto tempo você quer gastar cuidando do dinheiro?</legend>
+          <label><input type="radio" name="tempo" value="pouco"><span>O mínimo possível, tenho pouco tempo</span></label>
+          <label><input type="radio" name="tempo" value="normal"><span>Alguns minutos por semana está bom</span></label>
+        </fieldset>
+        <fieldset class="pergunta" data-q="lancar"><legend>Como você prefere registrar o que gasta?</legend>
+          <label><input type="radio" name="lancar" value="eu"><span>Prefiro lançar ou importar</span></label>
+          <label><input type="radio" name="lancar" value="banco"><span>Quero que venha do banco automaticamente</span></label>
+          <label><input type="radio" name="lancar" value="tanto"><span>Tanto faz</span></label>
+        </fieldset>
+        <fieldset class="pergunta" data-q="bancos"><legend>Em quantos bancos você tem conta ou cartão?</legend>
+          <label><input type="radio" name="bancos" value="0"><span>Nenhum, uso mais dinheiro</span></label>
+          <label><input type="radio" name="bancos" value="2"><span>1 ou 2</span></label>
+          <label><input type="radio" name="bancos" value="3"><span>3 ou mais</span></label>
+        </fieldset>
+        <fieldset class="pergunta" data-q="onde"><legend>Onde você quer usar?</legend>
+          <label><input type="radio" name="onde" value="android"><span>Só no meu celular Android</span></label>
+          <label><input type="radio" name="onde" value="varios"><span>Em mais de um aparelho ou no computador</span></label>
+          <label><input type="radio" name="onde" value="junto"><span>Junto com outra pessoa</span></label>
+          <label><input type="radio" name="onde" value="outro"><span>Não tenho celular Android (iPhone, por exemplo)</span></label>
+        </fieldset>
+        <fieldset class="pergunta" data-q="pessoa"><legend>Quer uma pessoa acompanhando suas finanças com você?</legend>
+          <label><input type="radio" name="pessoa" value="sim"><span>Sim, quero esse acompanhamento</span></label>
+          <label><input type="radio" name="pessoa" value="nao"><span>Não, por enquanto não</span></label>
+        </fieldset>
+      <button type="button" class="botao" id="indicar">Ver o plano indicado</button>
+      <div class="recado" id="recado-plano" role="alert"></div>
+      <div id="r-plano" aria-live="polite" tabindex="-1"></div>
+    </div>
+
+    <div class="compartilhar">
+      <button type="button" class="botao-2" id="compartilhar">Compartilhar meu resultado</button>
+      <button type="button" class="botao-2" id="editar">Mudar os valores</button>
+      <div class="recado" id="recado-comp"></div>
+    </div>
+
+    <section class="levar-card" id="levar-secao" aria-labelledby="t-levar">
+      <h2 id="t-levar">Levar para o LibMoney</h2>
+      <p class="levar-intro">Salve este rascunho na sua conta para não precisar digitar tudo de novo quando importar no app. Funciona no plano grátis.</p>
+      <p class="levar-badge-teste" id="levar-badge-ambiente" hidden>Ambiente de teste (libmoney-teste) — use conta e dados fictícios.</p>
+
+      <form class="levar-form" id="levar-form" novalidate>
+        <label class="levar-consent" id="levar-consent-wrap" for="levar-consentimento">
+          <input type="checkbox" id="levar-consentimento" name="consentimento">
+          <span>Autorizo enviar e guardar temporariamente os valores desta simulação na nuvem do LibMoney (vinculados à minha conta, até importar no app ou até vencer em 30 dias, com limpeza diária dos vencidos; posso apagar a qualquer momento aqui pelo botão "Apagar rascunho" ou ao excluir a conta). Li a <a id="levar-link-privacidade" href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+        </label>
+
+        <div class="levar-logado" id="levar-logado" hidden>
+          <span>Conectado como <b id="levar-quem"></b></span>
+          <div class="levar-logado-acoes">
+            <button type="button" class="levar-link levar-perigo" id="levar-apagar-logado">Apagar rascunho</button>
+            <button type="button" class="levar-link" id="levar-sair">Sair</button>
+          </div>
+        </div>
+
+        <div id="levar-auth">
+          <button type="button" class="botao-2 levar-google" id="levar-google">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+              <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+            </svg>
+            Continuar com Google
+          </button>
+
+          <div class="levar-ou"><span>ou crie conta / entre pelo e-mail</span></div>
+
+          <div class="levar-campos">
+            <div>
+              <label class="campo" for="levar-email">Seu e-mail</label>
+              <input class="entrada" id="levar-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="voce@email.com…">
+            </div>
+
+            <div id="levar-caixa-codigo" hidden>
+              <label class="campo" for="levar-codigo">Código que chegou no seu e-mail</label>
+              <input class="entrada num" id="levar-codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="10" placeholder="000000…">
+            </div>
+
+            <div id="levar-caixa-senha" hidden>
+              <label class="campo" for="levar-senha">Senha</label>
+              <input class="entrada" id="levar-senha" name="password" type="password" autocomplete="current-password" placeholder="sua senha do LibMoney…">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="botao" id="levar-acao">Receber código no e-mail</button>
+
+        <div class="levar-alternativas">
+          <button type="button" class="levar-link" id="levar-trocar-modo">Prefiro entrar com senha</button>
+          <button type="button" class="levar-link" id="levar-criar-senha" hidden>Criar conta com senha</button>
+          <button type="button" class="levar-link" id="levar-voltar-codigo" hidden>Usar código por e-mail</button>
+          <button type="button" class="levar-link" id="levar-reenviar-codigo" hidden>Pedir outro código</button>
+        </div>
+
+        <p class="levar-nota-retencao">Se o login abrir outra tela, seus dados continuam guardados neste navegador até o envio. Depois de salvo na sua conta, a cópia deste navegador é apagada automaticamente; em aparelho compartilhado, use o botão Sair.</p>
+      </form>
+
+      <div class="recado" id="levar-aviso" role="alert" aria-live="polite"></div>
+
+      <div class="levar-confirmar" id="levar-confirmar-apagar" hidden role="region" aria-labelledby="t-confirmar-apagar">
+        <p class="levar-confirmar-titulo" id="t-confirmar-apagar">Apagar o rascunho salvo na sua conta?</p>
+        <p>Ele será removido do servidor do LibMoney e a cópia deste navegador também será limpa. Você pode simular e salvar de novo quando quiser.</p>
+        <div class="levar-confirmar-acoes">
+          <button type="button" class="botao-perigo" id="levar-confirmar-apagar-sim">Sim, apagar rascunho</button>
+          <button type="button" class="botao-2" id="levar-confirmar-apagar-nao">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="levar-sucesso" id="levar-sucesso" hidden tabindex="-1">
+        <h3>Rascunho salvo na sua conta</h3>
+        <p>Os números desta simulação foram salvos na conta <b id="levar-quem-sucesso"></b>. <span id="levar-validade"></span></p>
+        <p>Para continuar, baixe ou abra o LibMoney no Android e entre com a <b>mesma conta</b>.</p>
+        <div class="levar-aviso-v81">
+          <b>Sobre a versão do aplicativo:</b> o recebimento automático destes dados entra na <b>versão 81 do LibMoney</b>, que ainda não foi lançada. Enquanto ela não sai, seu rascunho fica guardado com segurança na sua conta (por até 30 dias, podendo ser apagado a qualquer momento pelo botão "Apagar rascunho").
+        </div>
+        <div class="levar-acoes-app">
+          <a class="botao" id="levar-play-store" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney" target="_blank" rel="noopener">Baixar para Android</a>
+          <a class="botao-2" id="levar-app-web" href="https://libmoney.com.br/app/" target="_blank" rel="noopener">Abrir no navegador</a>
+        </div>
+        <div class="levar-alternativas" style="justify-content:flex-start">
+          <button type="button" class="levar-link" id="levar-atualizar">Reenviar rascunho</button>
+          <button type="button" class="levar-link levar-perigo" id="levar-apagar-sucesso">Apagar rascunho</button>
+          <button type="button" class="levar-link" id="levar-sair-sucesso">Sair</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <div class="doc-pe">
+    <a href="/">Início</a>
+    <a href="/guias/">Guias</a>
+    <a href="/privacidade">Privacidade</a>
+    <a href="/termos">Termos de uso</a>
+    <span>© 2026 LibMoney</span>
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var SUGESTOES = {
+    fixas: ['Aluguel','Condomínio','Luz','Água','Internet','Celular','Escola','Plano de saúde','Financiamento','Assinaturas'],
+    var:   ['Mercado','Delivery','Transporte','Combustível','Lazer','Farmácia','Compras','Cuidados pessoais','Pets']
+  };
+  // Rascunho local da calculadora (guarda também UUIDs estáveis para envio idempotente).
+  var CHAVE = 'libmoney.calculadora.v1';
+  function gerarUuid(){
+    if(window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    var b = new Uint8Array(16);
+    if(window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+    else for(var i=0;i<16;i++) b[i] = Math.floor(Math.random()*256);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.prototype.map.call(b, function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  var transferenciaId = gerarUuid();
+  var rendaPrincipalId = gerarUuid();
+  var ultimoPayloadCalculado = null;
+  var ultimaAssinaturaDados = '';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reais = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+  var reaisCurto = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  function fmt(v){ return reais.format(v); }
+  function fmtCurto(v){ return reaisCurto.format(Math.round(v)); }
+  function fmtLimpo(v){ return Math.abs(v - Math.round(v)) < 0.005 ? fmtCurto(v) : fmt(v); }
+  function pct(v){ return (Math.round(v*10)/10).toLocaleString('pt-BR') + '%'; }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  // Quem digita "1.200" quer mil e duzentos, não um e vinte. Number() leria o
+  // ponto como decimal, então o ponto só vale como decimal quando não há
+  // vírgula e ele não separa exatamente três dígitos.
+  function lerValor(txt, permitirNegativo){
+    var s = String(txt||'').replace(/[R$\s]/g,'');
+    if(!s) return 0;
+    if(s.indexOf(',') >= 0){ s = s.replace(/\./g,'').replace(',','.'); }
+    else if(/^\d{1,3}(\.\d{3})+$/.test(s)){ s = s.replace(/\./g,''); }
+    var n = Number(s);
+    return isFinite(n) && (n > 0 || permitirNegativo) ? n : 0;
+  }
+
+  // ---------- Linhas de despesa ----------
+  // O gasto do dia a dia não tem data: é dividido pelos dias, como no app.
+  function novaLinha(tipo, nome, valor, dia, gasto, idItem){
+    var cont = $(tipo === 'fixas' ? 'lin-fixas' : tipo === 'receitas' ? 'lin-receitas' : 'lin-var');
+    var el = document.createElement('div');
+    var temDia = tipo !== 'var';
+    el.className = temDia ? 'linha com-dia' : 'linha variavel';
+    el.dataset.id = idItem || gerarUuid();
+    el.innerHTML =
+      '<input class="entrada" data-c="nome" placeholder="' + (tipo==='fixas'?'Nome da conta':tipo==='receitas'?'Nome da receita':'Nome do gasto') + '" aria-label="Nome" value="' + esc(nome||'') + '">' +
+      '<div class="moeda"><input class="entrada num" data-c="valor" inputmode="decimal" placeholder="0,00" aria-label="Valor" value="' + esc(valor||'') + '"></div>' +
+      (temDia ? '<div class="vence"><input class="entrada num" data-c="dia" type="number" inputmode="numeric" min="1" max="31" placeholder="—" aria-label="Dia do mês" value="' + esc(dia||'') + '"></div>' : '') +
+      '<button type="button" class="tirar" aria-label="Tirar">×</button>' +
+      (temDia ? '' : '<label class="gasto"><span>Já gastei este mês (opcional)</span><span class="moeda"><input class="entrada num" data-c="gasto" inputmode="decimal" placeholder="não informado" value="' + esc(gasto||'') + '"></span></label>');
+    el.querySelector('.tirar').addEventListener('click', function(){ el.remove(); atualizar(); });
+    el.addEventListener('input', atualizar);
+    cont.appendChild(el);
+    atualizar();
+    return el;
+  }
+
+  function lerLinhas(tipo){
+    var cont = $(tipo === 'fixas' ? 'lin-fixas' : tipo === 'receitas' ? 'lin-receitas' : 'lin-var');
+    return Array.prototype.map.call(cont.children, function(el){
+      var g = function(c){ var i = el.querySelector('[data-c="'+c+'"]'); return i ? i.value : ''; };
+      if(!el.dataset.id) el.dataset.id = gerarUuid();
+      return { id: el.dataset.id, nome: g('nome').trim(), valorTxt: g('valor'), valor: lerValor(g('valor')), dia: Number(g('dia')) || null, gastoTxt: g('gasto').trim(), gasto: lerValor(g('gasto')) };
+    });
+  }
+
+  function montarSugestoes(tipo){
+    var box = $(tipo === 'fixas' ? 'sug-fixas' : 'sug-var');
+    SUGESTOES[tipo].forEach(function(nome){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = nome;
+      b.addEventListener('click', function(){
+        var el = novaLinha(tipo, nome);
+        el.querySelector('[data-c="valor"]').focus();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- Totais ao vivo e rascunho ----------
+  function atualizar(){
+    $('relatorio').hidden = true;
+    ['fixas','var'].forEach(function(tipo){
+      var linhas = lerLinhas(tipo);
+      var tot = linhas.reduce(function(a,l){ return a + l.valor; }, 0);
+      $(tipo === 'fixas' ? 'tot-fixas' : 'tot-var').textContent = fmt(tot);
+      $(tipo === 'fixas' ? 'cab-fixas' : 'cab-var').hidden = linhas.length === 0;
+      // Sugestão já usada some, para a lista não oferecer o que já está ali.
+      var usados = linhas.map(function(l){ return l.nome.toLowerCase(); });
+      Array.prototype.forEach.call($(tipo === 'fixas' ? 'sug-fixas' : 'sug-var').children, function(b){
+        b.hidden = usados.indexOf(b.textContent.toLowerCase()) >= 0;
+      });
+    });
+    guardar();
+  }
+
+  // O rascunho fica só neste navegador, para quem fechar a aba sem querer não
+  // perder o que digitou. Navegação anônima ou bloqueio de dados derruba o
+  // armazenamento; a calculadora funciona igual sem ele.
+  function guardar(){
+    try{
+      localStorage.setItem(CHAVE, JSON.stringify({
+        transferencia_id: transferenciaId,
+        renda_id: rendaPrincipalId,
+        ultima_assinatura: ultimaAssinaturaDados,
+        saldo: $('saldo').value, renda: $('renda').value, dia: $('dia').value,
+        receitas: lerLinhas('receitas').map(function(l){ return {id:l.id, nome:l.nome, valor:l.valorTxt, dia:l.dia}; }),
+        fixas: lerLinhas('fixas').map(function(l){ return {id:l.id, nome:l.nome, valor:l.valorTxt, dia:l.dia}; }),
+        var:   lerLinhas('var').map(function(l){ return {id:l.id, nome:l.nome, valor:l.valorTxt, gasto:l.gastoTxt}; })
+      }));
+    }catch(e){}
+  }
+  function restaurar(){
+    var d = null;
+    try{ d = JSON.parse(localStorage.getItem(CHAVE) || 'null'); }catch(e){}
+    if(!d) return false;
+    if(d.transferencia_id) transferenciaId = d.transferencia_id;
+    if(d.renda_id) rendaPrincipalId = d.renda_id;
+    if(d.ultima_assinatura) ultimaAssinaturaDados = d.ultima_assinatura;
+    $('saldo').value = d.saldo || '';
+    $('renda').value = d.renda || ''; $('dia').value = d.dia || '';
+    (d.receitas||[]).forEach(function(l){ novaLinha('receitas', l.nome, l.valor, l.dia, null, l.id); });
+    (d.fixas||[]).forEach(function(l){ novaLinha('fixas', l.nome, l.valor, l.dia, null, l.id); });
+    (d.var||[]).forEach(function(l){ novaLinha('var', l.nome, l.valor, null, l.gasto, l.id); });
+    return true;
+  }
+
+  function montarEnvelopeTransferencia(saldoTxt, saldo, rendaVal, diaVal, extras, fixas, vars){
+    var corpo = {
+      saldo_centavos: saldoTxt ? Math.round(saldo * 100) : null,
+      receitas: [{
+        id: rendaPrincipalId,
+        descricao: 'Salário',
+        valor_centavos: Math.round(rendaVal * 100),
+        dia: diaVal,
+        frequencia: 'mensal'
+      }].concat(extras.map(function(l){
+        return {
+          id: l.id,
+          descricao: l.nome || 'Outra receita',
+          valor_centavos: Math.round(l.valor * 100),
+          dia: l.dia,
+          frequencia: 'mensal'
+        };
+      })),
+      despesas: fixas.map(function(l){
+        return {
+          id: l.id,
+          descricao: l.nome || 'Conta fixa',
+          valor_centavos: Math.round(l.valor * 100),
+          dia: l.dia,
+          frequencia: 'mensal'
+        };
+      }),
+      despesas_variaveis: vars.map(function(l){
+        var item = {
+          id: l.id,
+          descricao: l.nome || 'Gasto do dia a dia',
+          valor_centavos: Math.round(l.valor * 100),
+          frequencia: 'mensal'
+        };
+        item.gasto_mes_centavos = l.gastoTxt ? Math.round(Math.max(0, l.gasto) * 100) : null;
+        return item;
+      })
+    };
+    var ass = JSON.stringify(corpo);
+    if(ultimaAssinaturaDados && ultimaAssinaturaDados !== ass){
+      transferenciaId = gerarUuid();
+    }
+    ultimaAssinaturaDados = ass;
+    guardar();
+    return {
+      versao: 1,
+      transferencia_id: transferenciaId,
+      moeda: 'BRL',
+      saldo_centavos: corpo.saldo_centavos,
+      receitas: corpo.receitas,
+      despesas: corpo.despesas,
+      despesas_variaveis: corpo.despesas_variaveis
+    };
+  }
+
+  // ---------- Cálculo ----------
+  function diasNoMes(ano, mes){ return new Date(ano, mes+1, 0).getDate(); }
+  // A primeira data da fixa no onboarding limita o dia ao fim do mês.
+  function dataNoMes(ano, mes, dia){ return new Date(ano, mes, Math.min(dia, diasNoMes(ano, mes))); }
+
+  // Receitas e fixas começam no primeiro vencimento a partir de hoje, como em
+  // primeiraDataDaFixa. A grade do mês atual mantém o saldo de hoje: o que
+  // vence hoje pesa a partir de amanhã (ou no último dia).
+  //
+  // Variáveis repetem gastosPrevistosDoMes (lib/features/fluxo_diario/
+  // gastos_previstos.dart): no mês atual só o restante (orçado menos já gasto,
+  // por categoria, nunca negativo), de amanhã até o fim;
+  // nos seguintes, do dia 1. A divisão é em centavos, por categoria, e os
+  // centavos que sobram vão para os últimos dias.
+  function previstoDoDia(centavos, dia, primeiro, qtd){
+    var dias = qtd - primeiro + 1;
+    if(dias <= 0 || dia < primeiro) return 0;
+    var base = Math.floor(centavos / dias), sobra = centavos - base * dias;
+    return base + (dia - primeiro >= dias - sobra ? 1 : 0);
+  }
+
+  function linhaDoMes(receitas, fixas, variaveis, saldoInicial, hoje){
+    hoje = new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
+    var y = hoje.getFullYear(), mes = hoje.getMonth();
+    function primeiro(l){
+      var d = dataNoMes(y,mes,l.dia);
+      return d < hoje ? dataNoMes(y,mes+1,l.dia) : d;
+    }
+    var entradasAgora = receitas.some(function(l){ return primeiro(l).getMonth() === mes; });
+    // No último dia não há dia à frente para mostrar: entra o mês seguinte.
+    var estende = !entradasAgora || hoje.getDate() === diasNoMes(y,mes);
+    var fim = new Date(y,mes + (estende ? 2 : 1),1);
+    var pontos = [], meses = [], saldo = Math.round(saldoInicial*100);
+    for(var d = new Date(hoje); d < fim; d = new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){
+      var movimentos = [], ent = 0, fix = 0, prev = 0;
+      var qtd = diasNoMes(d.getFullYear(),d.getMonth());
+      var inicioPrev = d.getMonth() === mes && d.getFullYear() === y ? hoje.getDate()+1 : 1;
+      function aplicar(l, receita){
+        var inicio = primeiro(l);
+        var venc = dataNoMes(d.getFullYear(),d.getMonth(),l.dia);
+        var hojeVence = inicio.getTime() === hoje.getTime();
+        var impactoHoje = new Date(y,mes,Math.min(hoje.getDate()+1,diasNoMes(y,mes)));
+        var normal = venc >= inicio && venc.getTime() === d.getTime() && venc.getTime() !== hoje.getTime();
+        if(normal || (hojeVence && impactoHoje.getTime() === d.getTime())) {
+          var c = Math.round(l.valor*100);
+          if(receita) ent += c; else fix += c;
+          movimentos.push({nome:l.nome,valor:c/100,receita:receita,previsto:false,principal:!!l.principal});
+        }
+      }
+      receitas.forEach(function(l){ aplicar(l,true); });
+      fixas.forEach(function(l){ aplicar(l,false); });
+      var atual = d.getMonth() === mes && d.getFullYear() === y;
+      function restante(l){ return Math.max(0, Math.round(l.valor*100) - (atual ? Math.round((l.gasto||0)*100) : 0)); }
+      variaveis.forEach(function(l){
+        var c = previstoDoDia(restante(l), d.getDate(), inicioPrev, qtd);
+        if(c){ prev += c; movimentos.push({nome:l.nome,valor:c/100,receita:false,previsto:true}); }
+      });
+      saldo += ent - fix - prev;
+      if(!meses.length || d.getDate() === 1) meses.push({data:new Date(d),dias:Math.max(0,qtd-inicioPrev+1),previsto:0,
+        restante:variaveis.reduce(function(a,l){ return a + restante(l); },0)/100,
+        gasto:atual ? variaveis.reduce(function(a,l){ return a + (l.gasto||0); },0) : 0});
+      meses[meses.length-1].previsto += prev;
+      pontos.push({data:new Date(d),saldo:saldo/100,entradas:ent/100,fixas:fix/100,previsto:prev/100,movimentos:movimentos});
+    }
+    return {pontos:pontos,meses:meses,inicio:pontos[0].data,fim:fim,saldoInicial:Math.round(saldoInicial*100)/100};
+  }
+
+  function calcular(opcoes){
+    var renda = lerValor($('renda').value);
+    var saldoTxt = $('saldo').value.trim();
+    var saldo = lerValor(saldoTxt, true);
+    var saldoNormalizado = saldoTxt.replace(/[R$\s]/g,'');
+    var dia = Number($('dia').value);
+    var extras = lerLinhas('receitas');
+    var fixas = lerLinhas('fixas');
+    var vars = lerLinhas('var');
+    var recado = $('recado');
+    $('saldo').classList.toggle('erro', !saldoTxt || !/^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(saldoNormalizado));
+    $('renda').classList.toggle('erro', !renda);
+    $('dia').classList.toggle('erro', !(Number.isInteger(dia) && dia >= 1 && dia <= 31));
+    if(!saldoTxt || !/^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(saldoNormalizado)){ $('saldo').focus(); return aviso('Informe o saldo atual; use zero se não houver saldo.'); }
+    if(!renda){ $('renda').focus(); return aviso('Conte quanto você recebe por mês para fazer a conta.'); }
+    if(!(Number.isInteger(dia) && dia >= 1 && dia <= 31)){ $('dia').focus(); return aviso('O dia do recebimento precisa ser entre 1 e 31.'); }
+    if(!fixas.length && !vars.length){ return aviso('Coloque pelo menos uma despesa, fixa ou do dia a dia.'); }
+    var linhas = extras.concat(fixas, vars);
+    var primeiraInvalida = null;
+    ['receitas','fixas','var'].forEach(function(tipo){
+      var id = tipo === 'receitas' ? 'lin-receitas' : tipo === 'fixas' ? 'lin-fixas' : 'lin-var';
+      Array.prototype.forEach.call($(id).children, function(el){
+        var nome = el.querySelector('[data-c=nome]'), valor = el.querySelector('[data-c=valor]'), diaCampo = el.querySelector('[data-c=dia]');
+        var diaValor = diaCampo ? Number(diaCampo.value) : 0;
+        var pares = [[nome, !nome.value.trim()], [valor, !lerValor(valor.value)]];
+        if(diaCampo) pares.push([diaCampo, !Number.isInteger(diaValor) || diaValor < 1 || diaValor > 31]);
+        var gasto = el.querySelector('[data-c=gasto]');
+        if(gasto){
+          var g = gasto.value.replace(/[R$\s]/g,'');
+          pares.push([gasto, g !== '' && !/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:[,.]\d{1,2})?$/.test(g)]);
+        }
+        pares.forEach(function(par){
+          par[0].classList.toggle('erro', par[1]);
+          if(par[1] && !primeiraInvalida) primeiraInvalida = par[0];
+        });
+      });
+    });
+    if(primeiraInvalida){ primeiraInvalida.focus(); return aviso('Confira o campo destacado ou remova a linha incompleta.'); }
+    var rendaPrincipal = renda;
+    var receitas = [{nome:'Receita principal',valor:rendaPrincipal,dia:dia,principal:true}].concat(extras);
+    renda = receitas.reduce(function(a,l){ return a + Math.round(l.valor*100); },0)/100;
+    recado.className = 'recado';
+
+    fixas.forEach(function(l){ if(!l.nome) l.nome = 'Conta sem nome'; });
+    vars.forEach(function(l){ if(!l.nome) l.nome = 'Gasto sem nome'; });
+    ultimoPayloadCalculado = montarEnvelopeTransferencia(saldoTxt, saldo, rendaPrincipal, dia, extras, fixas, vars);
+    var tf = fixas.reduce(function(a,l){ return a+l.valor; },0);
+    var tv = vars.reduce(function(a,l){ return a+l.valor; },0);
+    var sobra = (Math.round(renda*100) - Math.round(tf*100) - Math.round(tv*100))/100;
+    var pf = tf/renda*100, pv = tv/renda*100, ps = sobra/renda*100;
+
+    // Linha do mês. O relatório aparece antes do desenho porque, escondido,
+    // o gráfico não tem largura para medir.
+    var rel = $('relatorio');
+    rel.hidden = false;
+    var hoje = new Date();
+    var m = linhaDoMes(receitas, fixas, vars, saldo, hoje);
+    var iNegFluxo = m.pontos.findIndex(function(x){ return x.saldo < 0; });
+
+    // Resumo do mês inteiro (menor e depois do fluxo, explicando eventual descompasso)
+    $('r-titulo').textContent = 'Na soma do mês inteiro';
+    var cf = Math.round(pf), cv = Math.round(pv), cs = 100 - cf - cv;
+    var fraseMes = '';
+    if(sobra >= 0 && iNegFluxo >= 0){
+      fraseMes = 'Somando tudo o que entra e tudo o que sai em um mês completo, <b>sobram ' + fmtCurto(sobra) + ' por mês</b>. O aperto mostrado acima acontece pela ordem das datas: algumas contas vencem antes de o dinheiro entrar. ';
+    } else if(sobra >= 0){
+      fraseMes = 'Somando tudo o que entra e tudo o que sai em um mês completo, <b>sobram ' + fmtCurto(sobra) + ' por mês</b>. ';
+    } else {
+      fraseMes = 'Somando tudo o que entra e tudo o que sai em um mês completo, <b>faltam ' + fmtCurto(-sobra) + ' por mês</b>. ';
+    }
+    fraseMes += 'A cada <b>R$ 100</b> que você recebe, <b>R$ ' + cf + '</b> vão para as contas fixas e <b>R$ ' + cv + '</b> para o dia a dia';
+    fraseMes += cs >= 0 ? ', e sobram <b>R$ ' + cs + '</b>.' : '. Isso passa do que entra em <b>R$ ' + (-cs) + '</b>.';
+    var todas = fixas.concat(vars).sort(function(a,b){ return b.valor-a.valor; });
+    if(todas.length){ fraseMes += ' Sozinho, <b>' + esc(todas[0].nome.toLowerCase()) + '</b> leva ' + pct(todas[0].valor/renda*100) + ' da renda.'; }
+    $('r-frase').innerHTML = fraseMes;
+
+    // Barra
+    var partes = [['cor-fixa',pf],['cor-var',pv]];
+    if(sobra > 0) partes.push(['cor-sobra',ps]);
+    var soma = partes.reduce(function(a,p){ return a+p[1]; },0);
+    $('r-barra').innerHTML = partes.map(function(p){ return '<span class="'+p[0]+'" style="flex:'+(p[1]/soma)+'"></span>'; }).join('');
+
+    // Blocos
+    var bloco = function(cls, cor, rot, p, v){
+      return '<div class="bloco '+cls+'"><div class="rot"><i class="'+cor+'"></i>'+rot+'</div><div class="pct">'+pct(p)+'</div><div class="val">'+fmt(v)+'</div></div>';
+    };
+    $('r-blocos').innerHTML =
+      bloco('', 'cor-fixa', 'Contas fixas', pf, tf) +
+      bloco('', 'cor-var', 'Dia a dia', pv, tv) +
+      (sobra >= 0 ? bloco('', 'cor-sobra', 'Sobra', ps, sobra) : bloco('falta', 'cor-falta', 'Falta', -ps, -sobra));
+
+    // Top 5
+    topCinco(fixas, renda, 'r-top-fixas', 'r-resto-fixas', 'var(--fixa)', 'contas fixas');
+    topCinco(vars, renda, 'r-top-var', 'r-resto-var', 'var(--variavel)', 'gastos');
+
+    // Veredito primeiro, em uma frase
+    montarVeredito(m);
+    var semGasto = vars.filter(function(l){ return !l.gastoTxt; }).length, av = $('r-sem-gasto');
+    av.hidden = !(semGasto && m.meses[0].dias);
+    av.innerHTML = av.hidden ? '' : '<b>Pode estar pessimista:</b> faltou dizer quanto já gastou este mês em ' + semGasto + (semGasto === 1 ? ' gasto do dia a dia' : ' gastos do dia a dia') + '. <a href="#t-var">Informar agora</a>';
+
+    montarFluxo(m);
+    passos = montarPassos(m, receitas, fixas, vars, saldo, hoje);
+    verTodosMobile = parado.matches;
+    escreverPassos();
+    desenharMes(m);
+    selecionarPasso(0, false);
+
+    ultimo = {pf:pf, pv:pv, ps:ps, sobra:sobra};
+    if($('r-plano').innerHTML) indicar(false);
+    window.dispatchEvent(new CustomEvent('libmoney:calculadora-calculada'));
+
+    if(!opcoes || opcoes.rolar !== false){
+      rel.scrollIntoView({behavior:parado.matches ? 'auto' : 'smooth', block:'start'});
+      $('t-fluxo').focus({preventScroll:true});
+    }
+  }
+
+  function aviso(txt){ var r = $('recado'); r.textContent = txt; r.className = 'recado erro'; }
+
+  function topCinco(lista, renda, idLista, idResto, cor, nomeGrupo){
+    var ord = lista.slice().sort(function(a,b){ return b.valor-a.valor; });
+    var ul = $(idLista), resto = $(idResto);
+    if(!ord.length){ ul.innerHTML = '<li class="vazio">Nada informado aqui.</li>'; resto.textContent = ''; return; }
+    var maior = ord[0].valor;
+    ul.innerHTML = ord.slice(0,5).map(function(l){
+      var p = l.valor/renda*100;
+      return '<li><div class="l1"><span>'+esc(l.nome)+'</span><span class="num">'+fmt(l.valor)+'</span></div>' +
+             '<div class="trilho"><span style="width:'+(l.valor/maior*100)+'%;background:'+cor+'"></span></div>' +
+             '<div class="l2">'+pct(p)+' da renda</div></li>';
+    }).join('');
+    var outros = ord.slice(5);
+    resto.textContent = outros.length
+      ? 'Mais ' + outros.length + ' ' + (outros.length === 1 ? (nomeGrupo === 'gastos' ? 'gasto' : 'conta fixa') : nomeGrupo) + ': ' +
+        fmt(outros.reduce(function(a,l){ return a+l.valor; },0)) + ' juntos.'
+      : '';
+  }
+
+  var dataCurta = function(d){ return d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.',''); };
+  var nomeMes = function(d){ return d.toLocaleDateString('pt-BR',{month:'long'}); };
+  function somar(p, campo){ return p.reduce(function(a,x){ return a + Math.round(x[campo]*100); },0)/100; }
+
+  function intervaloDatas(p, a, b){
+    if(a === b) return a === 0 ? 'hoje' : 'em ' + dataCurta(p[a].data);
+    if(a === 0) return 'entre hoje e ' + dataCurta(p[b].data);
+    if(p[a].data.getMonth() === p[b].data.getMonth() && p[a].data.getFullYear() === p[b].data.getFullYear()){
+      return 'entre ' + p[a].data.getDate() + ' e ' + dataCurta(p[b].data);
+    }
+    return 'entre ' + dataCurta(p[a].data) + ' e ' + dataCurta(p[b].data);
+  }
+
+  // Dia em que a receita principal (salário) entra; -1 se não cai no período.
+  function indiceSalario(p){
+    return p.findIndex(function(x){ return x.movimentos.some(function(mv){ return mv.principal; }); });
+  }
+  // Trechos seguidos de saldo negativo, em ordem de data.
+  function trechosNegativos(p){
+    var t = [];
+    p.forEach(function(x,i){
+      if(x.saldo >= 0) return;
+      var u = t[t.length-1];
+      if(u && u.b === i - 1){ u.b = i; if(x.saldo < p[u.min].saldo) u.min = i; }
+      else t.push({a:i, b:i, min:i});
+    });
+    return t;
+  }
+
+  function montarVeredito(m){
+    var p = m.pontos, n = p.length;
+    var iMin = 0; p.forEach(function(x,i){ if(x.saldo < p[iMin].saldo) iMin = i; });
+    var iSal = indiceSalario(p), neg = trechosNegativos(p);
+    var veredito = $('r-veredito'), frase = $('r-veredito-frase');
+    var estende = m.meses.length > 1;
+    $('r-sub-mes').textContent = 'Simulação de hoje até ' + dataCurta(p[n-1].data) + (estende ? ' (inclui o mês seguinte).' : '.') + (iSal < 0 ? ' O próximo salário cai depois desse período.' : '') + ' Estimativa baseada no que você informou: não inclui faturas de cartão, parcelas ou atrasos.';
+
+    var valor = function(t){ return '<strong>' + fmtLimpo(-p[t.min].saldo) + '</strong>'; };
+    var periodo = function(t){
+      if(t.b === n - 1 && t.a < t.b) return t.a === 0 ? 'desde hoje' : 'a partir de ' + dataCurta(p[t.a].data);
+      return intervaloDatas(p, t.a, t.b);
+    };
+
+    if(neg.length){
+      veredito.className = 'veredito alerta';
+      var um = neg[0];
+      var abre = iSal < 0 ? 'Seu saldo fica negativo' : um.a < iSal ? 'Seu dinheiro não dá até o salário' : 'Seu dinheiro dá até o salário, mas falta depois';
+      if(neg.length === 1){
+        frase.innerHTML = abre + ': faltam ' + (um.min !== um.a && um.a !== um.b ? 'até ' : '') + valor(um) + ' ' + periodo(um) + '.';
+      } else if(neg.length === 2){
+        frase.innerHTML = (iSal >= 0 && um.a < iSal ? 'Seu dinheiro não dá até o salário e volta a faltar depois' : 'Seu saldo fica negativo duas vezes') +
+          ': faltam ' + valor(um) + ' ' + periodo(um) + ' e ' + valor(neg[1]) + ' ' + periodo(neg[1]) + '.';
+      } else {
+        frase.innerHTML = 'Seu saldo fica negativo ' + neg.length + ' vezes: primeiro ' + periodo(um) + ', e o pior é faltar <strong>' + fmtLimpo(-p[iMin].saldo) + '</strong> em ' + dataCurta(p[iMin].data) + '.';
+      }
+    } else {
+      veredito.className = 'veredito';
+      var quandoMin = iMin === 0 ? 'hoje' : 'em ' + dataCurta(p[iMin].data);
+      if(p[iMin].saldo <= 0.004){
+        frase.innerHTML = 'Seu dinheiro dá no limite: o saldo chega a <strong>R$ 0</strong> ' + quandoMin + '.';
+      } else {
+        frase.innerHTML = 'Seu dinheiro dá ' + (iSal > 0 && iMin < iSal ? 'até o salário' : 'para todo o período') + ': o menor saldo fica em <strong>' + fmtLimpo(p[iMin].saldo) + '</strong> ' + quandoMin + '.';
+      }
+    }
+  }
+
+  // Testa matematicamente se adiar uma única conta fixa que vence antes do pior
+  // dia para o dia da entrada elimina todo saldo negativo do período. Só retorna
+  // sugestão quando comprovadamente resolve o buraco inteiro.
+  function testarAlivioComprovado(receitas, fixas, vars, saldo, hoje, diaEntrada, iMin, p){
+    if(!fixas.length || !diaEntrada) return null;
+    var candidatas = [];
+    for(var i = 0; i <= iMin; i++){
+      p[i].movimentos.forEach(function(mv){
+        if(!mv.receita && !mv.previsto) candidatas.push(mv.nome);
+      });
+    }
+    var unicas = candidatas.filter(function(n, idx){ return candidatas.indexOf(n) === idx; });
+    for(var c = 0; c < unicas.length; c++){
+      var nomeAlvo = unicas[c];
+      var movida = false;
+      var copiaFixas = fixas.map(function(f){
+        if(!movida && f.nome === nomeAlvo && f.dia !== diaEntrada){
+          movida = true;
+          return {nome:f.nome, valor:f.valor, dia:diaEntrada};
+        }
+        return f;
+      });
+      if(!movida) continue;
+      var sim = linhaDoMes(receitas, copiaFixas, vars, saldo, hoje);
+      var aindaNegativo = sim.pontos.some(function(pt){ return pt.saldo < 0; });
+      if(!aindaNegativo) return nomeAlvo;
+    }
+    return null;
+  }
+
+  // Quatro passos fixos em ordem narrativa:
+  // 1) Quanto você tem, 2) O que sai até o salário, 3) O pior momento, 4) Como o mês fecha.
+  function montarPassos(m, receitas, fixas, vars, saldo, hoje){
+    var p = m.pontos, n = p.length, ultimoP = p[n-1];
+    var entTotal = somar(p,'entradas');
+    var nome = function(t){ return esc(t.length > 34 ? t.slice(0,33) + '…' : t); };
+    var data = function(i){ return '<b>' + dataCurta(p[i].data) + '</b>'; };
+    var em = function(i){ return (i === 0 ? 'hoje, ' : 'em ') + data(i); };
+    var maiuscula = function(t){ return t.charAt(0).toUpperCase() + t.slice(1); };
+    var iSal = indiceSalario(p);
+
+    // Passo 1: Quanto você tem
+    var txt1 = m.saldoInicial > 0
+      ? 'Você começa hoje (' + dataCurta(p[0].data) + ') com <b>' + fmt(m.saldoInicial) + '</b>. Cada dia parte do saldo do dia anterior.'
+      : m.saldoInicial === 0
+        ? 'Você começa hoje (' + dataCurta(p[0].data) + ') com <b>R$ 0,00</b>. Tudo o que vencer antes da próxima entrada já puxa o saldo para baixo.'
+        : 'Você já começa hoje (' + dataCurta(p[0].data) + ') no vermelho, com <b>' + fmt(m.saldoInicial) + '</b>.';
+    var diaHoje = p[0].data.getDate(), ultimoDia = diasNoMes(p[0].data.getFullYear(), p[0].data.getMonth());
+    var temHoje = receitas.concat(fixas).some(function(l){ return Math.min(l.dia, ultimoDia) === diaHoje; });
+    if(temHoje) txt1 += ' O que cai ou vence <b>hoje</b> só entra na conta a partir de amanhã: se já está no saldo que você informou, ajuste o saldo para não contar duas vezes.';
+    var p1 = {
+      titulo: 'Quanto você tem',
+      valor: fmt(m.saldoInicial),
+      classe: m.saldoInicial <= 0.004 ? 'vermelho' : 'verde',
+      alerta: m.saldoInicial < 0,
+      inicio: 0, fim: 0, foco: 0,
+      h: txt1
+    };
+
+    // Passo 2: O que sai até o salário (ou no período todo se não houver salário à frente)
+    var temAteSalario = iSal > 0;
+    var ateIdx = temAteSalario ? iSal - 1 : n - 1;
+    var trecho = p.slice(0, ateIdx + 1);
+    var fixTrecho = somar(trecho, 'fixas');
+    var prevTrecho = somar(trecho, 'previsto');
+    var totalTrecho = (Math.round(fixTrecho*100) + Math.round(prevTrecho*100))/100;
+    var contasTrecho = [];
+    var diaMaiorFixa = -1, maiorFixaVal = 0;
+    trecho.forEach(function(pt, idx){
+      if(pt.fixas > maiorFixaVal){ maiorFixaVal = pt.fixas; diaMaiorFixa = idx; }
+      pt.movimentos.forEach(function(mv){
+        if(!mv.receita && !mv.previsto) contasTrecho.push(mv);
+      });
+    });
+    contasTrecho.sort(function(a,b){ return b.valor - a.valor; });
+    var diasComPrev = trecho.filter(function(pt){ return pt.previsto > 0; }).length;
+    var mediaDia = diasComPrev ? prevTrecho / diasComPrev : 0;
+
+    var titulo2 = temAteSalario ? 'O que sai até o salário' : 'O que sai no período';
+    var txt2 = '';
+    if(totalTrecho === 0){
+      txt2 = temAteSalario
+        ? 'Nenhuma conta fixa nem gasto do dia a dia vence antes de ' + data(iSal) + '.'
+        : 'Nenhuma conta fixa nem gasto do dia a dia vence neste período.';
+    } else {
+      var partesSai = [];
+      if(fixTrecho > 0){
+        var nomesC = contasTrecho.length === 1
+          ? nome(contasTrecho[0].nome)
+          : nome(contasTrecho[0].nome) + ' e mais ' + (contasTrecho.length - 1);
+        partesSai.push('<b>' + fmt(fixTrecho) + '</b> em contas fixas (' + nomesC + ')');
+      }
+      if(prevTrecho > 0){
+        partesSai.push('<b>' + fmt(prevTrecho) + '</b> em gastos do dia a dia (cerca de ' + fmt(mediaDia) + ' por dia)');
+      }
+      var ateQuando = temAteSalario ? 'Antes do salário em ' + data(iSal) : 'Até <b>' + dataCurta(p[ateIdx].data) + '</b>';
+      txt2 = ateQuando + ' saem <b>' + fmt(totalTrecho) + '</b>: ' + partesSai.join(' e ') + '.';
+      if(prevTrecho === 0 && !vars.length){
+        txt2 += ' Você não informou gastos do dia a dia, como mercado ou transporte.';
+      }
+    }
+    var extrasAntes = temAteSalario ? somar(trecho, 'entradas') : 0;
+    if(extrasAntes > 0) txt2 += ' Antes dele também entram <b>' + fmt(extrasAntes) + '</b> de outras receitas.';
+    var p2 = {
+      titulo: titulo2,
+      valor: totalTrecho > 0 ? '− ' + fmt(totalTrecho) : 'R$ 0,00',
+      classe: '',
+      alerta: false,
+      inicio: 0, fim: ateIdx, foco: diaMaiorFixa >= 0 ? diaMaiorFixa : ateIdx,
+      h: txt2
+    };
+
+    // Passo 3: O pior momento (ou O dia mais apertado)
+    var iMin = 0; p.forEach(function(x,i){ if(x.saldo < p[iMin].saldo) iMin = i; });
+    var neg = trechosNegativos(p);
+    var p3;
+    if(neg.length){
+      var partes = [];
+      neg.slice(0,2).forEach(function(t, k){
+        var f = (k === 0 ? 'O saldo fica negativo ' : 'Depois cai de novo ') + em(t.a) + ' (<b>' + fmt(p[t.a].saldo) + '</b>)';
+        if(t.min !== t.a) f += ' e chega a faltar <b>' + fmtLimpo(-p[t.min].saldo) + '</b> ' + em(t.min);
+        f += '.';
+        if(t.b < n - 1){
+          var volta = p[t.b + 1];
+          f += ' Sai do negativo ' + em(t.b + 1) + (volta.entradas > 0 ? ', quando entram <b>' + fmt(volta.entradas) + '</b>' : '') + '.';
+        } else {
+          var entrou = p.slice(t.a + 1).filter(function(x){ return x.entradas > 0; })[0];
+          if(entrou) f += ' Mesmo com a entrada de <b>' + fmt(entrou.entradas) + '</b> em <b>' + dataCurta(entrou.data) + '</b>, o saldo segue negativo.';
+          f += ' Não se recupera até o fim da simulação, em ' + data(n - 1) + '.';
+        }
+        partes.push(f);
+      });
+      var txt3 = partes.join(' ');
+      if(neg.length > 2) txt3 += ' Há mais ' + (neg.length - 2) + (neg.length === 3 ? ' período negativo' : ' períodos negativos') + ' depois; o pior de todos é faltar <b>' + fmtLimpo(-p[iMin].saldo) + '</b> ' + em(iMin) + '.';
+      var iEntrada = iSal > neg[0].a ? iSal : -1;
+      for(var k = neg[0].a + 1; iEntrada < 0 && k < n; k++){ if(p[k].entradas > 0) iEntrada = k; }
+      if(iEntrada >= 0){
+        var contaAlivio = testarAlivioComprovado(receitas, fixas, vars, saldo, hoje, p[iEntrada].data.getDate(), iMin, p);
+        if(contaAlivio){
+          txt3 += ' Pelas contas, mudar o vencimento de <b>' + nome(contaAlivio) + '</b> para o dia ' + p[iEntrada].data.getDate() + ', se quem cobra aceitar, evitaria o saldo negativo.';
+        }
+      }
+      var pior = neg.filter(function(t){ return iMin >= t.a && iMin <= t.b; })[0];
+      p3 = {
+        titulo: 'O pior momento',
+        valor: fmt(p[iMin].saldo),
+        classe: 'vermelho',
+        alerta: true,
+        inicio: pior.a, fim: pior.b, foco: iMin,
+        h: txt3
+      };
+    } else {
+      var txt3Pos = maiuscula(em(iMin)) + ' o saldo chega ao menor valor do período: <b>' + fmt(p[iMin].saldo) + '</b>.';
+      txt3Pos += p[iMin].saldo > 0.004
+        ? ' Qualquer gasto extra até lá precisa caber nessa folga.'
+        : ' Não há folga nesse dia: qualquer gasto extra deixa a conta no vermelho.';
+      p3 = {
+        titulo: 'O pior momento',
+        valor: fmt(p[iMin].saldo),
+        classe: p[iMin].saldo <= 0.004 ? 'vermelho' : 'verde',
+        alerta: false,
+        inicio: iMin, fim: iMin, foco: iMin,
+        h: txt3Pos
+      };
+    }
+
+    // Passo 4: Como o mês fecha
+    var txt4 = '';
+    var fecha = 'você fecha ' + data(n - 1) + ' com <b>' + fmt(ultimoP.saldo) + '</b>.';
+    if(iSal >= 0){
+      var salario = p[iSal].movimentos.filter(function(mv){ return mv.principal; })[0].valor;
+      txt4 = maiuscula(em(iSal)) + ' entra o salário de <b>' + fmt(salario) + '</b>' +
+        (entTotal > salario ? ' (<b>' + fmt(entTotal) + '</b> em receitas no período)' : '') +
+        '. Descontando as contas fixas e o gasto do dia a dia, ' + fecha;
+    } else if(entTotal > 0){
+      txt4 = 'Entram <b>' + fmt(entTotal) + '</b> de outras receitas; o próximo salário cai depois. Descontando as saídas, ' + fecha;
+    } else {
+      txt4 = 'Nenhuma entrada cai neste período e ' + fecha;
+    }
+    var p4 = {
+      titulo: 'Como o mês fecha',
+      valor: fmt(ultimoP.saldo),
+      classe: ultimoP.saldo <= 0.004 ? 'vermelho' : 'verde',
+      alerta: ultimoP.saldo < 0,
+      inicio: n - 1, fim: n - 1, foco: n - 1,
+      h: txt4
+    };
+
+    return [p1, p2, p3, p4];
+  }
+
+  // ---------- Gráfico e interação dos 4 passos ----------
+  var ultimoMes = null, passos = [], passoAtual = 0, marcado = null, escala = null, verTodosMobile = false;
+  var parado = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function linhasFluxo(){ return $('r-fluxo').querySelectorAll('details'); }
+
+  function desenharMes(m){
+    ultimoMes = m;
+    var g = $('r-grafico');
+    var W = Math.max(280, Math.round(g.getBoundingClientRect().width) || 560);
+    var H = W < 480 ? 200 : 242;
+    var L = 42, R = 14, T = 28, B = 48;
+    g.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var p = m.pontos;
+    var vals = p.map(function(x){ return x.saldo; });
+    var max = Math.max.apply(null, vals.concat([0])), min = Math.min.apply(null, vals.concat([0]));
+    if(max === min) max = min + 1;
+    var x = function(i){ return L + (W-L-R) * i / Math.max(1, p.length-1); };
+    var y = function(v){ return T + (H-T-B) * (max - v) / (max - min); };
+    var iMin = 0; vals.forEach(function(v,i){ if(v < vals[iMin]) iMin = i; });
+
+    var linha = p.map(function(pt,i){ return (i?'L':'M') + x(i).toFixed(1) + ' ' + y(pt.saldo).toFixed(1); }).join(' ');
+    var area = linha + ' L' + x(p.length-1).toFixed(1) + ' ' + y(0).toFixed(1) + ' L' + x(0).toFixed(1) + ' ' + y(0).toFixed(1) + ' Z';
+    var corLinha = vals[iMin] < 0 ? 'var(--down)' : 'var(--brand)';
+
+    // Posiciona rótulo do menor saldo sem cortar bordas nem sobrepor eixo X
+    var txtMin = fmtLimpo(vals[iMin]) + ' em ' + dataCurta(p[iMin].data);
+    var meiaLarg = Math.min((W - L - R) * 0.48, txtMin.length * 3.8 + 8);
+    var rotX = Math.min(Math.max(x(iMin), L + meiaLarg), W - R - meiaLarg);
+    var pyMin = y(vals[iMin]);
+    var rotY = pyMin + 23; // nada da linha passa abaixo do menor saldo
+
+    var svg =
+      '<defs><clipPath id="acima"><rect x="0" y="0" width="'+W+'" height="'+y(0)+'"/></clipPath>' +
+      '<clipPath id="abaixo"><rect x="0" y="'+y(0)+'" width="'+W+'" height="'+(H-y(0))+'"/></clipPath></defs>' +
+      '<rect class="faixa-passo" id="faixa-passo" x="0" y="'+(T-10)+'" width="0" height="'+(H-T-B+18)+'" rx="6" fill="var(--brand)" opacity="0"/>' +
+      '<path d="'+area+'" fill="var(--brand)" opacity=".14" clip-path="url(#acima)"/>' +
+      '<path d="'+area+'" fill="var(--down)" opacity=".18" clip-path="url(#abaixo)"/>' +
+      '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--line-strong)" stroke-dasharray="4 4"/>' +
+      '<text x="'+(L-6)+'" y="'+(y(0)+4)+'" text-anchor="end" style="font-size:11px">R$ 0</text>' +
+      '<g class="mk" id="mk-l"><line y1="'+(T-12)+'" y2="'+(H-B+6)+'" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/></g>' +
+      '<path d="'+linha+'" fill="none" stroke="var(--brand-word)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#acima)"/>' +
+      '<path d="'+linha+'" fill="none" stroke="var(--down)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#abaixo)"/>' +
+      '<circle cx="'+x(iMin)+'" cy="'+pyMin+'" r="5.5" fill="var(--surface)" stroke="'+corLinha+'" stroke-width="3"/>' +
+      '<g class="mk" id="mk-c"><circle r="6.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="3"/></g>' +
+      '<text class="rot-min" x="'+rotX+'" y="'+rotY+'" text-anchor="middle" style="fill:'+(vals[iMin]<0?'var(--down-word)':'var(--ink)')+'">'+txtMin+'</text>' +
+      '<text x="'+L+'" y="'+(H-6)+'">'+dataCurta(m.inicio)+'</text>' +
+      '<text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">'+dataCurta(p[p.length-1].data)+'</text>';
+    g.innerHTML = svg;
+    escala = {x:x, y:y, W:W, H:H, L:L, R:R, n:p.length};
+    g.setAttribute('aria-label', 'Gráfico de saldo dia a dia de ' + dataCurta(m.inicio) + ' a ' + dataCurta(p[p.length-1].data) + '. Menor saldo: ' + fmt(vals[iMin]) + ' em ' + dataCurta(p[iMin].data) + '.');
+    if(passos.length) atualizarFaixa(passos[passoAtual]);
+    if(marcado !== null) marcar(marcado);
+  }
+
+  function atualizarFaixa(passo){
+    var f = $('faixa-passo');
+    if(!f || !escala || !passo) return;
+    if(passo.fim > passo.inicio){
+      var x1 = escala.x(passo.inicio), x2 = escala.x(passo.fim);
+      f.setAttribute('x', Math.max(escala.L, x1 - 3));
+      f.setAttribute('width', Math.max(8, x2 - x1 + 6));
+      f.setAttribute('fill', passo.alerta ? 'var(--down)' : 'var(--brand)');
+      f.setAttribute('opacity', '.12');
+    } else {
+      f.setAttribute('opacity', '0');
+    }
+  }
+
+  function marcar(i){
+    if(!ultimoMes || !escala) return;
+    marcado = i;
+    var ls = linhasFluxo();
+    Array.prototype.forEach.call(ls, function(d,k){ d.classList.toggle('sel', k === i); });
+    var vis = i !== null;
+    ['mk-l','mk-c'].forEach(function(id){ $(id).style.display = vis ? '' : 'none'; });
+    if(!vis){ $('r-marcado').textContent = ''; return; }
+    var pt = ultimoMes.pontos[i];
+    $('mk-l').style.transform = 'translate(' + escala.x(i) + 'px,0)';
+    $('mk-c').style.transform = 'translate(' + escala.x(i) + 'px,' + escala.y(pt.saldo) + 'px)';
+    $('r-marcado').textContent = dataCurta(pt.data) + (i === 0 ? ' (hoje)' : '') + ' · saldo ' + fmt(pt.saldo);
+  }
+
+  function rolarFluxo(i){
+    var f = $('r-fluxo'), d = linhasFluxo()[i];
+    if(!d) return;
+    var y = d.getBoundingClientRect().top - f.getBoundingClientRect().top + f.scrollTop;
+    f.scrollTop = Math.max(0, y - Math.max(8, (f.clientHeight - d.offsetHeight) / 2));
+  }
+
+  function escreverPassos(){
+    $('painel-passos').classList.toggle('todos', verTodosMobile);
+    $('p-todos').textContent = verTodosMobile ? 'Ver um passo por vez' : 'Ver os 4 passos juntos';
+    $('r-passos').innerHTML = passos.map(function(s, i){
+      return '<li class="passo-item' + (i === passoAtual ? ' ativo' : '') + '">' +
+        '<button type="button" class="passo-btn' + (s.alerta ? ' alerta' : '') + '" data-passo="' + i + '" aria-current="' + (i === passoAtual ? 'step' : 'false') + '">' +
+          '<span class="passo-topo">' +
+            '<span class="passo-num" aria-hidden="true">' + (i + 1) + '</span>' +
+            '<span class="passo-titulo">' + s.titulo + '</span>' +
+            '<span class="passo-valor ' + s.classe + '">' + s.valor + '</span>' +
+          '</span>' +
+          // valor em reais não quebra de linha (ex.: o sinal de menos ficando sozinho)
+          '<span class="passo-texto">' + s.h.replace(/<b>(?=-?R\$)/g, '<b class="n">') + '</span>' +
+        '</button>' +
+      '</li>';
+    }).join('');
+  }
+
+  function selecionarPasso(i, anunciar){
+    if(i < 0 || i >= passos.length) return;
+    passoAtual = i;
+    var itens = $('r-passos').querySelectorAll('.passo-item');
+    Array.prototype.forEach.call(itens, function(li, k){
+      li.classList.toggle('ativo', k === i);
+      var b = li.querySelector('.passo-btn');
+      if(b) b.setAttribute('aria-current', k === i ? 'step' : 'false');
+    });
+    $('p-conta').textContent = 'Passo ' + (i + 1) + ' de ' + passos.length;
+    $('p-ant').disabled = i === 0;
+    $('p-prox').disabled = i === passos.length - 1;
+    var s = passos[i];
+    atualizarFaixa(s);
+    marcar(s.foco);
+    rolarFluxo(s.foco);
+    if(anunciar){
+      var tmp = document.createElement('div'); tmp.innerHTML = s.h;
+      $('p-aviso').textContent = 'Passo ' + (i + 1) + ' de ' + passos.length + ': ' + s.titulo + '. ' + tmp.textContent;
+    }
+  }
+
+  var numero = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function montarFluxo(m){
+    var html = '';
+    m.pontos.forEach(function(x,i){
+      if(i === 0 || x.data.getDate() === 1) html += '<h4>' + nomeMes(x.data) + ' de ' + x.data.getFullYear() + '</h4>';
+      var saidas = (Math.round(x.fixas*100) + Math.round(x.previsto*100))/100;
+      var neg = x.saldo <= 0.004;
+      var cor = neg ? 'vermelho' : 'verde';
+      var itens = x.movimentos.map(function(v){
+        return '<li><span>' + (v.previsto ? '<span class="tag-var">dia a dia</span> ' : '') + esc(v.nome) + '</span><span class="num">' + (v.receita ? '+ ' : '− ') + fmt(v.valor) + '</span></li>';
+      }).join('') || '<li>Sem movimentos neste dia.</li>';
+      html += '<details class="' + (neg ? 'neg' : '') + '"><summary aria-label="' + dataCurta(x.data) + ': entradas ' + fmt(x.entradas) + ', saídas ' + fmt(saidas) + (x.previsto ? ', sendo ' + fmt(x.previsto) + ' de gasto do dia a dia' : '') + ', saldo ' + fmt(x.saldo) + '">' +
+        '<span>' + x.data.getDate() + (i === 0 ? '<small>hoje</small>' : '') + '</span>' +
+        '<span>' + (x.entradas ? numero.format(x.entradas) : '—') + '</span>' +
+        '<span>' + (saidas ? numero.format(saidas) : '—') + (x.previsto ? '<small class="dia-a-dia">dia a dia ' + numero.format(x.previsto) + '</small>' : '') + '</span>' +
+        '<span class="' + cor + '">' + numero.format(x.saldo) + '</span></summary><ul>' + itens + '</ul></details>';
+    });
+    $('r-fluxo').innerHTML = html;
+    $('r-fluxo').scrollTop = 0;
+  }
+
+  // ---------- Plano indicado ----------
+  // Só planos, preços e recursos que o site vende hoje. A primeira regra que
+  // valer decide; ver a tabela no contrato da calculadora.
+  function escolherPlano(r){
+    var pouco = r.tempo === 'pouco', temBanco = r.bancos !== '0';
+    var automatico = temBanco && (r.lancar === 'banco' || (r.lancar === 'tanto' && pouco));
+    if(r.pessoa === 'sim' || automatico) return {plano:'premium', automatico:automatico};
+    if(r.onde !== 'android') return {plano:'sync', automatico:false};
+    return {plano:'gratis', automatico:false};
+  }
+
+  var PLANOS = {
+    gratis:  {nome:'Android grátis', preco:'R$ 0, sem prazo de teste ou mensalidade.'},
+    sync:    {nome:'Sync', preco:'R$ 14,99 por mês, ou R$ 149,99 por ano (R$ 12,50 por mês).'},
+    premium: {nome:'Premium', preco:'R$ 29,99 por mês, ou R$ 239,99 por ano (R$ 20,00 por mês).'}
+  };
+
+  function motivos(r, e){
+    var m = [];
+    if(e.plano === 'premium'){
+      if(r.pessoa === 'sim') m.push('Você quer uma pessoa acompanhando: o <b>Meu Assessor</b> só existe no Premium. É orientação geral sobre organização, não recomendação de investimento.');
+      if(e.automatico){
+        m.push((r.tempo === 'pouco' ? 'Você disse ter pouco tempo' : 'Você quer que os gastos venham do banco') + ': o <b>Open Finance</b> traz os lançamentos dos bancos conectados, com autorização no próprio banco, e você digita menos.');
+        m.push('O Premium conecta <b>até 2 bancos</b>.' + (r.bancos === '3' ? ' Nos outros, você lança à mão ou importa o extrato OFX.' : '') + (r.onde === 'outro' ? '' : ' Se preferir não pagar, importar o extrato OFX é a alternativa grátis no app para Android.'));
+      } else if(r.lancar === 'eu') m.push('Como prefere lançar, a conexão com bancos é opcional: o motivo da indicação é o acompanhamento.');
+      else if(r.bancos === '0') m.push('Como você usa mais dinheiro vivo, a conexão com bancos ajudaria pouco.');
+      if(r.onde === 'outro') m.push('Ainda não há app para iPhone: o acesso é pelo navegador.');
+      m.push('Inclui tudo do Sync (vários aparelhos, navegador e compartilhar); não precisa pagar os dois.');
+    } else if(e.plano === 'sync'){
+      if(r.onde === 'varios') m.push('Você quer usar em mais de um aparelho ou no computador: o Sync mantém os dados sincronizados e libera o navegador.');
+      if(r.onde === 'junto') m.push('Você quer organizar junto com outra pessoa: o Sync permite compartilhar as finanças.');
+      if(r.onde === 'outro') m.push('Ainda não há app para iPhone. O acesso pelo navegador faz parte do Sync.');
+      m.push('Você não pediu acompanhamento nem conexão automática com banco, então não há motivo para pagar o Premium agora.');
+    } else {
+      m.push('Você usa só o celular Android: o app inteiro é grátis, com saldo previsto de cada dia e backup.');
+      if(r.lancar === 'eu') m.push('Você prefere lançar os gastos: dá para fazer à mão ou importando o extrato OFX.');
+    }
+    if(e.plano !== 'premium' && r.tempo === 'pouco'){
+      m.push(r.bancos === '0' ? 'Você tem pouco tempo, mas usa mais dinheiro vivo: a conexão com bancos do Premium ajudaria pouco.' : 'Você tem pouco tempo: se um dia quiser digitar menos, o Premium conecta até 2 bancos. Como prefere lançar, não é o indicado agora.');
+    } else if(e.plano !== 'premium' && r.lancar === 'banco'){
+      m.push('Conexão com banco só existe no Premium, mas sem conta ou cartão em banco ela não ajudaria.');
+    }
+    return m;
+  }
+
+  function indicar(rolar){
+    var r = {}, falta = null;
+    document.querySelectorAll('.pergunta').forEach(function(f){
+      var q = f.getAttribute('data-q'), marcado = f.querySelector('input:checked');
+      f.classList.toggle('erro', !marcado);
+      if(marcado) r[q] = marcado.value; else if(!falta) falta = f;
+    });
+    var aviso = $('recado-plano');
+    if(falta){
+      $('r-plano').innerHTML = '';
+      if(rolar){ aviso.textContent = 'Responda: ' + falta.querySelector('legend').textContent; aviso.className = 'recado erro'; falta.querySelector('input').focus(); }
+      return;
+    }
+    aviso.textContent = ''; aviso.className = 'recado';
+    var e = escolherPlano(r), pl = PLANOS[e.plano];
+    var teste = textoTeste(e.plano);
+    var aperto = e.plano !== 'gratis' && ultimo && ultimo.sobra < 0
+      ? '<p><b>Antes de assinar:</b> pelos valores informados, as despesas passam da renda. Assine só se couber' + (r.onde === 'outro' ? '.' : '; no celular Android o fluxo é grátis.') + '</p>' : '';
+    $('r-plano').innerHTML = cartaoPlano(e.plano,
+      '<ul>' + motivos(r,e).map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' + aperto, teste);
+    lembrarPlano(e.plano);
+    window.dispatchEvent(new CustomEvent('libmoney:plano-indicado'));
+    if(rolar) $('r-plano').focus();
+  }
+
+  function textoTeste(plano){
+    if(plano === 'gratis') return '';
+    return plano === 'premium'
+      ? 'Conta nova ganha 7 dias de Sync; Meu Assessor e Open Finance não fazem parte desse teste.'
+      : 'Conta nova ganha 7 dias de Sync para experimentar vários aparelhos e navegador.';
+  }
+
+  // Os botões de quem já tem conta (ou ainda não) são trocados por
+  // calc/transferencia.js. O que está aqui vale se ele não carregar.
+  function cartaoPlano(plano, corpo, teste){
+    var pl = PLANOS[plano], pago = plano !== 'gratis';
+    var acoes = pago
+      ? '<div class="links"><a class="botao" href="/assinar?plano=' + plano + '&amp;periodo=anual">Assinar ' + pl.nome + ' anual</a><a class="botao-2" href="/assinar?plano=' + plano + '&amp;periodo=mensal">Assinar ' + pl.nome + ' mensal</a></div><p class="nota">Nada é cobrado antes de você confirmar na página de assinatura.</p>'
+      : '<div class="links"><a class="botao" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar grátis para Android</a></div><p class="nota">A conta é opcional: para guardar este rascunho, use “Levar para o LibMoney” logo abaixo.</p>';
+    return '<div class="plano-ind"><p>Plano indicado</p><h4>' + pl.nome + '</h4><div class="preco">' + pl.preco + '</div>' + corpo +
+      (pago ? '<p>' + teste + ' Sem fidelidade; há 7 dias após a primeira cobrança para desistir e receber de volta.</p>' : '') +
+      '<div class="plano-acoes" data-plano="' + plano + '" data-nome="' + pl.nome + '">' + acoes + '</div></div>';
+  }
+
+  // Para o plano sobreviver à ida e volta do Google guardamos só o nome dele,
+  // nesta aba. As respostas das perguntas não são guardadas.
+  var CHAVE_PLANO = 'libmoney.calculadora.plano';
+  function lembrarPlano(plano){
+    try{
+      if(plano) sessionStorage.setItem(CHAVE_PLANO, plano);
+      else sessionStorage.removeItem(CHAVE_PLANO);
+    }catch(e){}
+  }
+  function restaurarPlano(){
+    var plano = '';
+    try{ plano = sessionStorage.getItem(CHAVE_PLANO) || ''; }catch(e){}
+    if(!Object.prototype.hasOwnProperty.call(PLANOS, plano) || $('r-plano').innerHTML) return;
+    var aperto = plano !== 'gratis' && ultimo && ultimo.sobra < 0
+      ? '<p><b>Antes de assinar:</b> pelos valores informados, as despesas passam da renda. Assine só se couber.</p>' : '';
+    var teste = textoTeste(plano);
+    $('r-plano').innerHTML = cartaoPlano(plano,
+      '<p>É o plano que indicamos antes de você entrar. Suas respostas não foram guardadas; para rever os motivos, responda de novo.</p>' + aperto, teste);
+    window.dispatchEvent(new CustomEvent('libmoney:plano-indicado'));
+  }
+
+  // ---------- Compartilhar ----------
+  // Só percentuais: quem compartilha mostra a proporção, não quanto ganha.
+  var ultimo = null;
+  function compartilhar(){
+    if(!ultimo) return;
+    var t = 'Fiz as contas: ' + Math.round(ultimo.pf) + '% do meu salário vai para contas fixas, ' + Math.round(ultimo.pv) + '% para o dia a dia' +
+            (ultimo.sobra >= 0 ? ' e sobram ' + Math.round(ultimo.ps) + '%.' : ', e falta ' + Math.round(-ultimo.ps) + '% no fim do mês.') +
+            ' Descubra para onde vai o seu:';
+    var url = 'https://libmoney.com.br/calculadora';
+    var r = $('recado-comp');
+    if(navigator.share){
+      navigator.share({title:'Veja como o seu dinheiro vai se comportar', text:t, url:url}).catch(function(){});
+      return;
+    }
+    var copiar = navigator.clipboard ? navigator.clipboard.writeText(t + ' ' + url) : Promise.reject();
+    copiar.then(function(){ r.textContent = 'Texto copiado. É só colar onde quiser.'; r.className = 'recado info'; },
+                function(){ r.textContent = t + ' ' + url; r.className = 'recado info'; });
+  }
+
+  // ---------- Início ----------
+  window.__libmoneyObterPayloadCalculadora = function(){ return ultimoPayloadCalculado; };
+  window.__libmoneyLimparRascunhoLocal = function(){
+    try{ localStorage.removeItem(CHAVE); }catch(e){}
+  };
+  window.__libmoneyAbrirResultadoSalvo = function(){
+    if($('saldo').value.trim() && lerValor($('renda').value) && Number($('dia').value)){
+      calcular({rolar:false});
+      restaurarPlano();
+    }
+  };
+  montarSugestoes('fixas');
+  montarSugestoes('var');
+  restaurar();
+  (function(){
+    var s = '';
+    try{
+      s = sessionStorage.getItem('libmoney.calculadora.saldoInicio') || '';
+      if(s) sessionStorage.removeItem('libmoney.calculadora.saldoInicio');
+    }catch(e){}
+    if(!s && /^#saldo=/.test(location.hash)){
+      try{ s = decodeURIComponent(location.hash.slice(7)); }catch(e){}
+      try{ history.replaceState(history.state, '', location.pathname + location.search); }catch(e){}
+    }
+    var limpo = (s || '').trim().replace(/[^\d.,-]/g, '');
+    if(limpo){
+      $('saldo').value = limpo;
+      atualizar();
+      $('renda').focus();
+    }
+  })();
+  $('saldo').addEventListener('input', atualizar);
+  $('renda').addEventListener('input', atualizar);
+  $('dia').addEventListener('input', atualizar);
+  document.querySelectorAll('[data-add]').forEach(function(b){
+    b.addEventListener('click', function(){ novaLinha(b.getAttribute('data-add')).querySelector('[data-c="nome"]').focus(); });
+  });
+  $('calcular').addEventListener('click', function(){ calcular({rolar:true}); });
+  function irAte(el){ window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 74, behavior: parado.matches ? 'auto' : 'smooth'}); }
+  $('p-ant').addEventListener('click', function(){ selecionarPasso(passoAtual - 1, true); });
+  $('p-prox').addEventListener('click', function(){ selecionarPasso(passoAtual + 1, true); });
+  $('p-todos').addEventListener('click', function(){
+    verTodosMobile = !verTodosMobile;
+    $('painel-passos').classList.toggle('todos', verTodosMobile);
+    $('p-todos').textContent = verTodosMobile ? 'Ver um passo por vez' : 'Ver os 4 passos juntos';
+  });
+  $('r-passos').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-passo]'); if(!b) return;
+    selecionarPasso(+b.getAttribute('data-passo'), true);
+  });
+  $('painel-passos').addEventListener('keydown', function(ev){
+    if(ev.key === 'ArrowRight' || ev.key === 'ArrowDown'){
+      if(passoAtual < passos.length - 1){ ev.preventDefault(); selecionarPasso(passoAtual + 1, true); }
+    } else if(ev.key === 'ArrowLeft' || ev.key === 'ArrowUp'){
+      if(passoAtual > 0){ ev.preventDefault(); selecionarPasso(passoAtual - 1, true); }
+    }
+  });
+  $('p-plano').addEventListener('click', function(){ irAte($('t-organizar')); $('t-organizar').focus({preventScroll:true}); });
+  $('r-fluxo').addEventListener('click', function(ev){
+    var d = ev.target.closest('details'); if(!d) return;
+    marcar(Array.prototype.indexOf.call(linhasFluxo(), d));
+    var f = $('faixa-passo'); if(f) f.setAttribute('opacity', '0');
+  });
+  $('r-grafico').addEventListener('click', function(ev){
+    var g = $('r-grafico').getBoundingClientRect();
+    var x = (ev.clientX - g.left) * escala.W / g.width;
+    var i = Math.max(0, Math.min(escala.n-1, Math.round((x - escala.L) / (escala.W - escala.L - escala.R) * (escala.n-1))));
+    marcar(i); rolarFluxo(i);
+    var f = $('faixa-passo'); if(f) f.setAttribute('opacity', '0');
+  });
+  parado.addEventListener('change', function(){
+    if(ultimoMes && !$('relatorio').hidden){
+      verTodosMobile = parado.matches;
+      $('painel-passos').classList.toggle('todos', verTodosMobile);
+      $('p-todos').textContent = verTodosMobile ? 'Ver um passo por vez' : 'Ver os 4 passos juntos';
+    }
+  });
+  $('indicar').addEventListener('click', function(){ indicar(true); });
+  // Resposta mudada: a indicação anterior deixa de valer.
+  $('organizar').addEventListener('change', function(ev){
+    // A autorização dentro do cartão não é uma resposta.
+    if(!ev.target.closest('.pergunta')) return;
+    $('r-plano').innerHTML = '';
+    lembrarPlano('');
+  });
+  var espera, larguraAntes = window.innerWidth;
+  window.addEventListener('resize', function(){
+    clearTimeout(espera);
+    espera = setTimeout(function(){
+      if(!ultimoMes || $('relatorio').hidden) return;
+      if(window.innerWidth === larguraAntes) return;
+      larguraAntes = window.innerWidth;
+      desenharMes(ultimoMes);
+    }, 150);
+  });
+  $('compartilhar').addEventListener('click', compartilhar);
+  $('editar').addEventListener('click', function(){ $('calculadora').scrollIntoView({behavior: parado.matches ? 'auto' : 'smooth'}); });
+})();
+</script>
+<script defer src="/calc/vendor/supabase-js-2.49.1.umd.min.js"></script>
+<script type="module" src="/calc/transferencia.js"></script>
+</body>
+</html>

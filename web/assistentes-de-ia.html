@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pergunte ao Claude ou ChatGPT quanto sobra no fim do mês | LibMoney</title>
-<meta name="description" content="Conecte o LibMoney ao Claude ou ChatGPT e pergunte quanto vai sobrar, qual é o dia mais apertado ou quanto está a fatura do cartão. Nada acontece sem a sua confirmação, e tudo pode ser desfeito por até 30 dias.">
+<meta name="description" content="Pergunte ao Claude ou ao ChatGPT quanto sobra no mês, qual é o dia mais apertado e quanto está a fatura. Ações só valem com a sua confirmação.">
 <meta name="theme-color" content="#F9FCF4">
 <link rel="canonical" href="https://libmoney.com.br/assistentes-de-ia">
 <meta property="og:title" content="LibMoney no Claude e no ChatGPT">
@@ -29,22 +29,69 @@
     {
       "@type": "WebPage",
       "name": "LibMoney no Claude e no ChatGPT",
-      "description": "Conecte o LibMoney ao Claude ou ChatGPT e pergunte quanto vai sobrar, qual é o dia mais apertado ou quanto está a fatura do cartão. Nada acontece sem a sua confirmação, e tudo pode ser desfeito por até 30 dias.",
+      "description": "Pergunte ao Claude ou ao ChatGPT quanto sobra no mês, qual é o dia mais apertado e quanto está a fatura. Ações só valem com a sua confirmação.",
       "url": "https://libmoney.com.br/assistentes-de-ia",
       "inLanguage": "pt-BR",
-      "isPartOf": {"@type": "WebSite", "url": "https://libmoney.com.br/"}
+      "isPartOf": {
+        "@id": "https://libmoney.com.br/#site"
+      },
+      "publisher": {
+        "@id": "https://libmoney.com.br/#org"
+      },
+      "dateModified": "2026-12-05"
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "O Claude ou o ChatGPT conseguem alterar meus lançamentos?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Só com a sua confirmação. O assistente pede, e quem aplica é o app: ele pode pedir lançamentos novos, marcar como pago, trocar a categoria, editar ou excluir lançamentos (excluir, só o que ele mesmo lançou), ajustar o orçamento, guardar em um objetivo e registrar o pagamento de uma fatura. Nada vale sem a sua confirmação, o pagamento de fatura também exige a sua resposta dentro do app, e você pode desfazer por até 30 dias. Ele não envia dinheiro ao banco."}},
-        {"@type": "Question", "name": "Quem pode usar o conector com o Claude e o ChatGPT?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Quem assina o Sync (R$ 14,99/mês ou R$ 149,99/ano). O conector funciona com Claude e ChatGPT."}},
-        {"@type": "Question", "name": "Meus dados financeiros passam pela Anthropic ou pela OpenAI?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Sim. Para o assistente responder, os dados da consulta passam também pela empresa que faz o Claude (Anthropic) ou o ChatGPT (OpenAI), como em qualquer conector desse tipo."}},
-        {"@type": "Question", "name": "Como eu desconecto o Claude ou o ChatGPT do LibMoney?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Em Ajustes › Assistentes de IA, dentro do app. Desligar a chave apaga o resumo da previsão que fica na nuvem e desconecta todos os assistentes de uma vez."}}
+        {
+          "@type": "Question",
+          "name": "O Claude ou o ChatGPT conseguem alterar meus lançamentos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Só com a sua confirmação. O assistente pede, e quem aplica é o app: ele pode pedir lançamentos novos, marcar como pago, trocar a categoria, editar ou excluir lançamentos (excluir, só o que ele mesmo lançou), ajustar o orçamento, guardar em um objetivo e registrar o pagamento de uma fatura. Nada vale sem a sua confirmação, o pagamento de fatura também exige a sua resposta dentro do app, e você pode desfazer por até 30 dias. Ele não envia dinheiro ao banco."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quem pode usar o conector com o Claude e o ChatGPT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quem assina o Sync (R$ 14,99/mês ou R$ 149,99/ano). O conector funciona com Claude e ChatGPT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Meus dados financeiros passam pela Anthropic ou pela OpenAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Para o assistente responder, os dados da consulta passam também pela empresa que faz o Claude (Anthropic) ou o ChatGPT (OpenAI), como em qualquer conector desse tipo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como eu desconecto o Claude ou o ChatGPT do LibMoney?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Em Ajustes › Assistentes de IA, dentro do app. Desligar a chave apaga o resumo da previsão que fica na nuvem e desconecta todos os assistentes de uma vez."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://libmoney.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assistentes de IA",
+          "item": "https://libmoney.com.br/assistentes-de-ia"
+        }
       ]
     }
   ]
@@ -148,6 +195,7 @@
   <section>
     <h2>O que dá para perguntar</h2>
     <p>O assistente enxerga o saldo previsto de cada dia (o mês atual e os dois seguintes), o dia mais apertado, as faturas em aberto, o gasto por categoria comparado com o planejado, e consegue buscar seus lançamentos.</p>
+    <p><small>Exemplo com dados fictícios.</small></p>
     <div class="conversa">
       <div class="bolha-pg pergunta">Quanto vou ter no dia 28?</div>
       <div class="bolha-pg resposta">Hoje você tem <b>R$ 2.730</b>. No dia 28 vence a fatura do Cartão Roxo (R$ 3.120), e o saldo fica em <b class="neg">− R$ 390</b>. No fim do mês, com o trabalho extra do dia 30, sobra <b class="pos">R$ 710</b>.</div>
@@ -207,11 +255,11 @@
       </div>
       <div class="ponto-seguranca">
         <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="var(--brand-word)" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="var(--brand-word)" stroke-width="2"/></svg></span>
-        <p><b>A página de autorização só aceita Claude e ChatGPT.</b> Um link parecido, de outro serviço, não completa a conexão.</p>
+        <p><b>A página de autorização só aceita endereços de uma lista fechada de assistentes.</b> Um link parecido, de outro serviço, não completa a conexão.</p>
       </div>
       <div class="ponto-seguranca">
         <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" stroke="var(--brand-word)" stroke-width="2"/></svg></span>
-        <p><b>A resposta passa também pela empresa do assistente.</b> Para o Claude ou o ChatGPT responderem, os dados da consulta trafegam também pela Anthropic ou pela OpenAI. Veja mais em <a href="/privacidade.html">Privacidade</a>.</p>
+        <p><b>A resposta passa também pela empresa do assistente.</b> Para o Claude ou o ChatGPT responderem, os dados da consulta trafegam também pela Anthropic ou pela OpenAI. Veja mais em <a href="/privacidade">Privacidade</a>.</p>
       </div>
     </div>
   </section>
@@ -229,6 +277,18 @@
     </div>
   </section>
 
+  <section>
+    <h2>Dúvidas comuns</h2>
+    <h3>O Claude ou o ChatGPT conseguem alterar meus lançamentos?</h3>
+    <p>Só com a sua confirmação. O assistente pede, e quem aplica é o app: ele pode pedir lançamentos novos, marcar como pago, trocar a categoria, editar ou excluir lançamentos (excluir, só o que ele mesmo lançou), ajustar o orçamento, guardar em um objetivo e registrar o pagamento de uma fatura. Nada vale sem a sua confirmação, o pagamento de fatura também exige a sua resposta dentro do app, e você pode desfazer por até 30 dias. Ele não envia dinheiro ao banco.</p>
+    <h3>Quem pode usar o conector com o Claude e o ChatGPT?</h3>
+    <p>Quem assina o Sync (R$ 14,99/mês ou R$ 149,99/ano). O conector funciona com Claude e ChatGPT.</p>
+    <h3>Meus dados financeiros passam pela Anthropic ou pela OpenAI?</h3>
+    <p>Sim. Para o assistente responder, os dados da consulta passam também pela empresa que faz o Claude (Anthropic) ou o ChatGPT (OpenAI), como em qualquer conector desse tipo.</p>
+    <h3>Como eu desconecto o Claude ou o ChatGPT do LibMoney?</h3>
+    <p>Em Ajustes › Assistentes de IA, dentro do app. Desligar a chave apaga o resumo da previsão que fica na nuvem e desconecta todos os assistentes de uma vez.</p>
+  </section>
+
   <section style="border-top:0">
     <div class="chamada-final-ia">
       <h2>Assine o Sync e pergunte à sua IA</h2>
@@ -243,8 +303,8 @@
 <footer style="border-top:1px solid var(--line);margin-top:0">
   <div class="env" style="padding:32px 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13.5px;color:var(--ink-soft)">
     <a href="/" style="color:inherit">Início</a>
-    <a href="/privacidade.html" style="color:inherit">Privacidade</a>
-    <a href="/termos.html" style="color:inherit">Termos de uso</a>
+    <a href="/privacidade" style="color:inherit">Privacidade</a>
+    <a href="/termos" style="color:inherit">Termos de uso</a>
     <span>© 2026 LibMoney</span>
   </div>
 </footer>

@@ -1,0 +1,5 @@
+/* Cores do app no lugar das do site antigo (só nesta cópia). */
+:root:root{--ground:#F4F7F3;--surface:#FFFFFF;--raised:#FFFFFF;--ink:#17271D;--ink-soft:#506359;--ink-faint:#697169;--line:#DCE6DD;--line-strong:#DCE6DD;
+--brand:#22C55E;--brand-light:#7ED957;--brand-soft:#EAF7ED;--brand-word:#14763D;--on-brand:#0A3D24;--verde-titulo:linear-gradient(105deg,#0A3D24,#14763D 46%,#1F8F55);
+--up:#1F9D55;--up-soft:#EAF7ED;--down:#EF4444;--down-soft:#FCECEF;--down-word:#A8323E;--warn:#F59E0B;--warn-soft:#FFF3DF;color-scheme:light}
+.aviso-modelo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25rem .75rem;padding:.25rem .5rem;background:#FFF3DF;color:#855318;font:600 .8125rem system-ui,sans-serif}

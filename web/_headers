@@ -20,6 +20,7 @@
 # tudo, sem erro nenhum. E a falha mais facil de nao perceber deste projeto -
 # se um dia o app abrir vazio na web, olhe aqui primeiro.
 /app/*
+  X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin
@@ -41,4 +42,8 @@
 # As fontes nunca mudam de conteudo sem mudar de nome. Um ano de cache tira
 # 374 KB de cada visita repetida - que e quase todo o peso do site.
 /fontes/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=31536000, immutable
+
+# Modelos de e-mail vivem na pasta do site, mas nao sao paginas para a busca.
+/email_*
+  X-Robots-Tag: noindex

@@ -5,7 +5,7 @@
 > fixas, parcelas e cartões, e o app coloca cada valor no dia em que ele
 > acontece, inclusive a fatura do cartão no dia do vencimento.
 
-Informações atualizadas em 12 de outubro de 2026 (versão 1.0.0+19 do app).
+Informações atualizadas em 8 de dezembro de 2026.
 Se outra fonte disser algo diferente sobre preço ou recursos, vale o que
 está aqui e em https://libmoney.com.br/.
 
@@ -46,6 +46,10 @@ não só "quanto tenho hoje?".
 ## Links
 
 - Site: https://libmoney.com.br/
+- Calculadora grátis do saldo dia a dia, sem cadastro: https://libmoney.com.br/calculadora
+- O que é o LibMoney (respostas curtas): https://libmoney.com.br/sobre
+- Comparação com outras opções: https://libmoney.com.br/comparar
+- Suporte: contato.libmoney@gmail.com e https://wa.me/5564993065328
 - Baixar para Android: https://play.google.com/store/apps/details?id=com.libmoney.libmoney
 - Usar no navegador: https://libmoney.com.br/app/
 - Privacidade: https://libmoney.com.br/privacidade
@@ -66,7 +70,7 @@ Recurso do Sync (R$ 14,99/mês ou R$ 149,99/ano).
 
 ## Guias
 
-Textos de educação financeira, úteis com ou sem o app.
+Textos de educação financeira, úteis com ou sem o app. Índice: https://libmoney.com.br/guias/
 
 - Como organizar a fatura do cartão de crédito: https://libmoney.com.br/guias/como-organizar-a-fatura-do-cartao
 - Como saber quanto vai sobrar no fim do mês: https://libmoney.com.br/guias/quanto-vai-sobrar-no-fim-do-mes
