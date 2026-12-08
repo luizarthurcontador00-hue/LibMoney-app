@@ -14,7 +14,13 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="LibMoney">
 <meta property="og:image" content="https://libmoney.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora gratuita de saldo dia a dia do LibMoney">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Veja como o seu dinheiro vai se comportar | LibMoney">
+<meta name="twitter:description" content="Informe saldo, renda e despesas e veja o saldo previsto dia a dia, o dia mais apertado, quanto vai para contas fixas e para o dia a dia. Grátis e sem cadastro.">
+<meta name="twitter:image" content="https://libmoney.com.br/og.png">
 <link rel="icon" href="/favicon.png">
 <link rel="preload" href="/fontes/plex/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/calc/estilo.css">
@@ -23,14 +29,87 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Veja como o seu dinheiro vai se comportar",
-  "url": "https://libmoney.com.br/calculadora",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Qualquer navegador",
-  "inLanguage": "pt-BR",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"},
-  "publisher": {"@type": "Organization", "name": "LibMoney", "url": "https://libmoney.com.br/"}
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://libmoney.com.br/#org",
+      "name": "LibMoney",
+      "url": "https://libmoney.com.br/",
+      "logo": "https://libmoney.com.br/favicon.png"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://libmoney.com.br/calculadora#app",
+      "name": "Calculadora de saldo dia a dia do LibMoney",
+      "alternateName": "Veja como o seu dinheiro vai se comportar",
+      "url": "https://libmoney.com.br/calculadora",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Qualquer navegador",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-08",
+      "description": "Calculadora gratuita e sem cadastro que projeta o saldo previsto de cada dia do mês, aponta o dia mais apertado e separa quanto da renda vai para contas fixas e para gastos do dia a dia.",
+      "featureList": "Saldo previsto dia a dia; destaque do dia mais apertado; separação entre contas fixas e gastos do dia a dia; indicação de plano do LibMoney; opção de salvar rascunho na conta para importação na versão 81 do app Android",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL",
+        "description": "Uso gratuito no navegador, sem cadastro."
+      },
+      "publisher": {
+        "@id": "https://libmoney.com.br/#org"
+      },
+      "isPartOf": {
+        "@id": "https://libmoney.com.br/#site"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://libmoney.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculadora",
+          "item": "https://libmoney.com.br/calculadora"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A calculadora é gratuita e precisa de cadastro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, é gratuita e funciona sem cadastro. Enquanto você simula, os números ficam só no seu navegador e não são enviados para o servidor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso levar a simulação para o app LibMoney?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ao terminar a simulação, você pode opcionalmente criar conta ou entrar para salvar o rascunho na sua conta por até 30 dias, podendo apagar quando quiser. A importação automática no app entra na versão 81 do LibMoney para Android, ainda não lançada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A fatura do cartão de crédito entra na simulação?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fatura do cartão não entra em um campo separado nesta calculadora. Se a fatura vence no período simulado, basta informá-la como uma conta fixa com o dia do vencimento."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 
@@ -373,6 +452,11 @@
   .linha.com-dia > [data-c="nome"]{grid-column:1 / -1}
   .etapa .ajuda{margin-left:0}
 }
+.calc-guia{margin-top:40px;padding:clamp(18px,3vw,26px);background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-g);box-shadow:var(--sombra-1)}
+.calc-guia h2{font-size:21px;margin:0 0 10px}
+.calc-guia p{color:var(--ink-soft);font-size:15px;line-height:1.55;margin:0 0 14px}
+.calc-guia h3{font-size:16.5px;margin:18px 0 6px;color:var(--ink)}
+.calc-guia p:last-child{margin-bottom:0}
 </style>
 <link rel="stylesheet" href="/letras.css">
 <link rel="stylesheet" href="/calc/cores-app.css">
@@ -505,7 +589,7 @@
     </div>
 
     <div class="resumo-mensal">
-      <h3 id="r-titulo"></h3>
+      <h3 id="r-titulo">Na soma do mês inteiro</h3>
       <p class="frase" id="r-frase"></p>
       <div class="barra-total" id="r-barra" aria-hidden="true"></div>
       <div class="blocos" id="r-blocos"></div>
@@ -656,8 +740,20 @@
     </section>
   </section>
 
+  <section class="calc-guia" aria-labelledby="t-sobre-calc">
+    <h2 id="t-sobre-calc">Como funciona a calculadora de saldo dia a dia</h2>
+    <p>A calculadora do LibMoney é uma ferramenta gratuita na web para projetar como o seu saldo se comporta ao longo do mês. Você informa o saldo atual, as receitas, as contas fixas com dia de vencimento e os gastos do dia a dia, e vê o saldo previsto de cada dia, o dia mais apertado do período e quanto da sua renda vai para cada parte.</p>
+    <h3>A calculadora é gratuita e precisa de cadastro?</h3>
+    <p>Sim, é gratuita e funciona sem cadastro. Enquanto você simula, os números ficam só no seu navegador e não são enviados para o servidor.</p>
+    <h3>Posso levar a simulação para o app LibMoney?</h3>
+    <p>Ao terminar a simulação, você pode opcionalmente criar conta ou entrar para salvar o rascunho na sua conta por até 30 dias, podendo apagar quando quiser. A importação automática no app entra na versão 81 do LibMoney para Android, ainda não lançada.</p>
+    <h3>A fatura do cartão de crédito entra na simulação?</h3>
+    <p>A fatura do cartão não entra em um campo separado nesta calculadora. Se a fatura vence no período simulado, basta informá-la como uma conta fixa com o dia do vencimento.</p>
+  </section>
+
   <div class="doc-pe">
     <a href="/">Início</a>
+    <a href="/sobre">O que é o LibMoney</a>
     <a href="/guias/">Guias</a>
     <a href="/privacidade">Privacidade</a>
     <a href="/termos">Termos de uso</a>

@@ -35,6 +35,21 @@ não só "quanto tenho hoje?".
 - Modo viagem (no Sync): dinheiro guardado para a viagem, roteiro por dia e gastos da viagem separados do mês.
 - Não pede senha de banco. Open Finance opcional para quem assina o Premium, com até 2 bancos; a autorização é feita no próprio banco.
 
+## Calculadora gratuita de saldo dia a dia
+
+Em https://libmoney.com.br/calculadora qualquer pessoa pode simular o mês sem
+instalar o app e sem cadastro. Informando saldo atual, receitas, contas fixas
+com dia de vencimento e gastos do dia a dia, a calculadora mostra o saldo
+previsto de cada dia, destaca o dia mais apertado e separa quanto da renda vai
+para contas fixas e para o dia a dia.
+
+- Enquanto você simula, os dados ficam só no navegador.
+- Ao final, é possível opcionalmente criar conta ou entrar para salvar o
+  rascunho na sua conta (guardado por até 30 dias, com botão para apagar a
+  qualquer momento).
+- A importação automática desse rascunho no aplicativo entra na versão 81 do
+  LibMoney para Android (ainda não lançada).
+
 ## Preço
 
 - Android: gratuito, sem prazo de teste ou mensalidade, com backup e recuperação.
