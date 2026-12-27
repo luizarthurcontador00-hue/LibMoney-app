@@ -3,16 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0A3D24">
+<meta name="theme-color" content="#f3f5f2">
 <title>LibMoney | Veja o saldo de cada dia do mês antes de faltar</title>
 <meta name="description" content="Quando a fatura do cartão entra, o saldo muda rápido. O LibMoney mostra cada dia do mês com antecedência para você se organizar antes de faltar. Grátis no Android.">
-<script>
-(function(){
-  var h=document.documentElement,q=new URLSearchParams(location.search);
-  h.classList.add('js');
-  if(q.has('print'))h.classList.add('print');
-})();
-</script>
 <link rel="icon" href="/favicon.png">
 <link rel="canonical" href="https://libmoney.com.br/">
 <meta property="og:title" content="LibMoney | Veja o saldo de cada dia do mês antes de faltar">
@@ -28,9 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://libmoney.com.br/og.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" href="/fontes/plex/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/letras.css">
-<link rel="stylesheet" href="/inicio.css">
+<link rel="preload" href="/fontes/satoshi.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -81,7 +72,7 @@
    "image": "https://libmoney.com.br/og.png",
    "description": "App de controle financeiro pessoal que mostra o saldo previsto de cada dia do mês, com contas fixas, parcelas e a fatura do cartão de crédito no dia do vencimento, e compara o planejado com o realizado.",
    "featureList": "Saldo previsto de cada dia; fatura do cartão descontada no vencimento; planejado x realizado por categoria; controle de parcelas; objetivos; importação de extrato OFX; funciona sem internet; Open Finance com até 2 bancos e Meu Assessor (Premium)",
-   "dateModified": "2026-12-08",
+   "dateModified": "2026-12-26",
    "isAccessibleForFree": true,
    "publisher": {
     "@id": "https://libmoney.com.br/#org"
@@ -180,6 +171,14 @@
     },
     {
      "@type": "Question",
+     "name": "Como funciona o plano anual?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Você paga o ano de uma vez e o mês sai mais barato: o Sync anual custa R$ 149,99 (R$ 12,50 por mês) e o Premium anual custa R$ 239,99 (R$ 20,00 por mês, R$ 119,89 a menos que doze meses do mensal). A cobrança se repete uma vez por ano até você cancelar."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "O app se conecta ao meu banco?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -209,365 +208,311 @@
       "@type": "Answer",
       "text": "Sim, sem fidelidade. Nos primeiros 7 dias depois da primeira cobrança você pode desistir e receber o valor de volta. Cancelar não apaga os lançamentos."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Como faço para instalar o LibMoney?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Toque em baixar para abrir a página do LibMoney na Google Play e siga as instruções de instalação."
+     }
     }
    ]
   }
  ]
 }
 </script>
+<link rel="stylesheet" href="/inicio.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-
 <header class="topo">
-  <div class="env topo-linha">
-    <a class="marca" href="#conteudo"><img src="/img/icone-app.png" width="34" height="34" alt=""><span translate="no">LibMoney</span></a>
-    <nav class="menu" aria-label="Principal">
+  <div class="env">
+    <a class="marca" href="#conteudo"><svg width="36" height="36" viewBox="106 106 300 300" fill="#1c8750" aria-hidden="true"><path d="M123 318A146 146 0 0 1 343 139C352 178 332 236 273 235C262 235 249 230 230 230C185 232 141 266 123 318Z"/><path d="M123 318A146 146 0 0 1 343 139C352 178 332 236 273 235C262 235 249 230 230 230C185 232 141 266 123 318Z" transform="rotate(180 256 256)"/></svg><span translate="no">LibMoney</span></a>
+    <nav class="menu" id="menu" aria-label="Principal">
       <a href="#como">Como funciona</a>
       <a href="#calculadora">Calculadora</a>
       <a href="#precos">Preços</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="#guias">Guias</a>
       <a href="/app/">Entrar</a>
     </nav>
-    <button class="parar" type="button" id="parar" aria-pressed="false" aria-label="Pausar as animações">
-      <svg class="i-pausa" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3" width="3.4" height="12" rx="1.2"/><rect x="10.6" y="3" width="3.4" height="12" rx="1.2"/></svg>
-      <svg class="i-toca" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.6v10.8a.9.9 0 0 0 1.4.8l8.2-5.4a.9.9 0 0 0 0-1.6L6.400 2.800A.9.9 0 0 0 5 3.600Z"/></svg>
-    </button>
-    <a class="botao botao--topo" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar<span class="so-largo">&nbsp;grátis</span></a>
+    <a class="botao" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar grátis</a>
+    <button class="abre" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#323c36" stroke-width="2.300" stroke-linecap="round" aria-hidden="true"><path d="M4 10c3-4 5.500-2.500 8-1.300s5 1.800 8-1.700M4 17c3-4 5.500-2.500 8-1.300s5 1.800 8-1.700"/></svg></button>
   </div>
 </header>
 
 <main id="conteudo">
 
-<!-- 1. A dor -->
-<section class="dor" aria-labelledby="t-dor">
-  <div class="env dor-grade">
-    <div class="dor-texto">
-      <h1 id="t-dor" class="entra" style="--d:0ms">Você sabe como o seu dinheiro se comporta ao longo do mês?</h1>
-      <p class="sub entra" style="--d:140ms">Quando a fatura do cartão entra, o saldo muda rápido. O <span translate="no">LibMoney</span> mostra cada dia do mês com antecedência para você se organizar antes de faltar.</p>
-      <div class="acoes entra" style="--d:240ms">
-        <div class="acoes-linha">
-          <a class="botao botao--claro" data-baixar href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Baixar grátis para Android
-          </a>
-          <a class="link-calc" href="#calculadora">Simular meu mês<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9.5 4.5M13 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-        <p class="nota">Sem prazo de teste e sem informar cartão.</p>
+<section class="abertura" aria-labelledby="t-dor">
+  <div class="env">
+    <div class="abertura-texto">
+      <h1 id="t-dor">Você sabe como o seu dinheiro se comporta ao longo do mês?</h1>
+      <p class="lead">Quando a fatura do cartão entra, o saldo muda rápido. O <span translate="no">LibMoney</span> mostra cada dia do mês com antecedência para você se organizar antes de faltar.</p>
+      <div class="acoes">
+        <a class="botao" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar grátis para Android</a>
+        <a class="elo" href="#calculadora">Simular meu mês</a>
       </div>
+      <p class="nota">Sem prazo de teste e sem informar cartão.</p>
     </div>
-
-    <figure class="cena entra" style="--d:120ms" id="cena" data-estado="falta">
-      <div class="cena-cima">
-        <div>
-          <p class="cena-rotulo">Saldo na conta no dia <b id="cena-dia">28</b></p>
-          <p class="cena-saldo num" id="cena-saldo">−R$&nbsp;390</p>
-        </div>
-        <div class="lib" data-lib data-humor="preocupado"></div>
-      </div>
-      <p class="cena-frase" id="cena-frase">A fatura venceu. Falta dinheiro.</p>
-
-      <div class="grafico" aria-hidden="true">
-        <span class="g-falta-fundo"></span>
-        <span class="g-area g-area-a"></span>
-        <span class="g-area g-area-b"></span>
-        <span class="g-area g-area-c"></span>
-        <span class="g-zero"></span><span class="g-zero-rotulo">R$&nbsp;0</span>
-        <span class="g-seg g-seg-a"></span>
-        <span class="g-seg g-seg-queda"></span>
-        <span class="g-seg g-seg-b"></span>
-        <span class="g-seg g-seg-sobe"></span>
-        <span class="g-seg g-seg-c"></span>
-        <span class="g-ponto"><i></i></span>
-        <span class="g-falta-aviso">faltam R$&nbsp;390</span>
-        <span class="boleto"><small>Fatura do cartão vence</small><b class="num">−R$&nbsp;3.120</b></span>
-      </div>
-
-      <div class="cena-controle">
-        <button type="button" class="tocar" id="tocar" hidden>
-          <svg class="i-pausa" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3" width="3.4" height="12" rx="1.2"/><rect x="10.6" y="3" width="3.4" height="12" rx="1.2"/></svg>
-          <svg class="i-toca" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.6v10.8a.9.9 0 0 0 1.4.8l8.2-5.4a.9.9 0 0 0 0-1.6L6.400 2.800A.9.9 0 0 0 5 3.600Z"/></svg>
-          <span id="tocar-texto">Ver de novo</span>
-        </button>
-        <label class="dias" for="dia">
-          <span class="oculto">Arraste para escolher o dia do mês</span>
-          <input type="range" id="dia" min="7" max="31" step="1" value="28">
-          <span class="dias-marcas" aria-hidden="true"><i style="--p:0">7</i><i style="--p:.875">28</i><i style="--p:1">31</i></span>
-        </label>
-      </div>
-      <p class="oculto" role="status" id="cena-aviso"></p>
-      <figcaption>Exemplo fictício: R$&nbsp;2.730 hoje, fatura de R$&nbsp;3.120 no dia&nbsp;28 e R$&nbsp;1.100 entrando no dia&nbsp;30. Arraste os dias.</figcaption>
-    </figure>
+    <div class="fone"><img src="/img/tela-resumo.webp" srcset="/img/tela-resumo-420.webp 420w, /img/tela-resumo-600.webp 600w, /img/tela-resumo.webp 780w" sizes="(max-width: 560px) 80vw, 372px" width="780" height="1688" fetchpriority="high" alt="Tela Resumo geral do app, com dados fictícios: saldo atual de R$ 11.416,30, a linha do saldo em dezembro e o aviso de que o mês deve fechar com R$ 10.141,20."></div>
   </div>
 </section>
 
-<!-- 2. Por que acontece -->
-<section class="porque" aria-labelledby="t-porque" data-revela>
-  <div class="env porque-grade">
-    <div>
-      <h2 id="t-porque" class="rev">O saldo do banco só mostra hoje.</h2>
-      <p class="grande rev" style="--d:90ms">A fatura já existe. Ela só ainda não saiu da conta.</p>
+<section class="mes caiu" id="mes" data-estado="falta" aria-labelledby="t-porque">
+  <svg class="onda" viewBox="0 0 358 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 128C70 62 128 86 180 106S300 144 358 74V200H0Z" fill="#187446"/></svg>
+  <div class="env">
+    <div class="mes-texto">
+      <h2 id="t-porque">O saldo do banco só mostra hoje.</h2>
+      <p class="lead">A fatura já existe. Ela só ainda não saiu da conta.</p>
+      <div class="leitura">
+        <p class="q">Saldo na conta no dia <span id="m-dia">28</span></p>
+        <p class="valor num" id="m-valor"><small>−R$</small>390</p>
+        <p class="frase" id="m-frase">A fatura venceu. Falta dinheiro.</p>
+      </div>
     </div>
-    <div class="conta">
-      <div class="ficha ficha--banco rev">
-        <span>No banco, hoje</span>
-        <b class="num">R$&nbsp;2.730</b>
-        <em>parece folga</em>
-      </div>
-      <ul class="compras" aria-label="Compras já feitas no cartão, no exemplo">
-        <li style="--i:0">Mercado</li><li style="--i:1">Farmácia</li><li style="--i:2">Passeio</li><li style="--i:3">Celular</li>
-      </ul>
-      <div class="ficha ficha--fatura rev" style="--d:520ms">
-        <span>Já gasto no cartão, sai no dia&nbsp;28</span>
-        <b class="num">−R$&nbsp;3.120</b>
-      </div>
-      <div class="ficha ficha--resultado rev" style="--d:900ms">
-        <span>No dia&nbsp;28</span>
-        <b class="num" id="resultado">−R$&nbsp;390</b>
-        <em>faltam R$&nbsp;390</em>
-      </div>
-      <p class="legenda rev" style="--d:1000ms">Exemplo fictício, sem outras entradas ou saídas até o dia&nbsp;28.</p>
+    <div class="linha" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="0" x2="100" y1="83.1" y2="83.1" stroke="#fff" stroke-width="1.500" stroke-opacity=".5"/>
+        <path d="M0 6.200H87.500V94.100H95.830V63.100H100" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-opacity=".75"/>
+        <path id="m-feito" d="M0 6.200H87.500V94.100" stroke="#fff" stroke-width="5"/>
+      </svg>
+      <span class="zero num">R$&nbsp;0</span>
+      <p class="bilhete">Fatura do cartão vence<b class="num">−R$&nbsp;3.120</b></p>
+      <span class="ponto" id="m-ponto" style="left:87.5%;top:94.1%"></span>
     </div>
+    <div class="regua">
+      <label class="oculto" for="m-regua">Arraste para escolher o dia do mês</label>
+      <input type="range" id="m-regua" min="7" max="31" step="1" value="28" aria-valuetext="Dia 28: saldo −R$ 390">
+      <div class="marcas" aria-hidden="true"><span style="left:0">dia 7, hoje</span><span style="left:87.5%">28</span><span style="left:100%">31</span></div>
+    </div>
+    <p class="nota">Exemplo fictício: R$&nbsp;2.730 hoje, fatura de R$&nbsp;3.120 no dia&nbsp;28 e R$&nbsp;1.100 entrando no dia&nbsp;30. Arraste os dias.</p>
   </div>
 </section>
 
-<!-- 3. Como o LibMoney resolve -->
 <section class="como" id="como" aria-labelledby="t-como">
   <div class="env">
-    <h2 id="t-como">O <span translate="no">LibMoney</span> põe a fatura no dia certo.</h2>
-    <div class="como-grade" id="como-grade" data-passo="3">
-      <figure class="palco">
-        <div class="aparelho">
-          <span class="aparelho-botoes-e" aria-hidden="true"></span>
-          <span class="aparelho-botao-d" aria-hidden="true"></span>
-          <div class="tela-vidro">
-            <div class="status-bar" aria-hidden="true">
-              <span class="sb-hora">9:41</span>
-              <span class="sb-camera"></span>
-              <span class="sb-icones">
-                <svg width="13" height="10" viewBox="0 0 13 10"><rect x="0" y="6.5" width="2.2" height="3.5" rx=".6"/><rect x="3.4" y="4.5" width="2.2" height="5.5" rx=".6"/><rect x="6.8" y="2.4" width="2.2" height="7.6" rx=".6"/><rect x="10.2" y=".4" width="2.2" height="9.6" rx=".6"/></svg>
-                <svg width="13" height="10" viewBox="0 0 14 10"><path d="M7 9.6a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3Zm-3.1-3a4.6 4.6 0 0 1 6.2 0 .75.75 0 0 0 1.06-1.06 6.1 6.1 0 0 0-8.32 0A.75.75 0 0 0 3.9 6.6Zm-2.5-2.5a8.1 8.1 0 0 1 11.2 0 .75.75 0 1 0 1.06-1.06 9.6 9.6 0 0 0-13.32 0A.75.75 0 0 0 1.4 4.1Z"/></svg>
-                <svg width="20" height="10" viewBox="0 0 22 10"><rect x=".75" y=".75" width="18" height="8.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".75"/><rect x="2.5" y="2.5" width="14.5" height="5" rx="1.1"/><path d="M20.2 3.3v3.4a1.2 1.2 0 0 0 0-3.4Z" opacity=".65"/></svg>
-              </span>
-            </div>
-            <div class="janela">
-              <div class="filme">
-                <img class="tela-1" src="/img/tela-saldo-inicio-v80.webp" width="1170" height="2532" loading="lazy" decoding="async" alt="Tela real Saldo dia a dia do app: dia 7, hoje, saldo R$ 2.730,00; total do mês com entradas R$ 1.100,00, saídas R$ 3.120,00 e saldo final R$ 710,00.">
-                <img class="tela-2" src="/img/tela-saldo-fim-v80.webp" width="1170" height="2532" loading="lazy" decoding="async" alt="Tela real Saldo dia a dia do app: no dia 28 sai R$ 3.120,00 e o saldo fica em -R$ 390,00; no dia 30 entram R$ 1.100,00 e o saldo volta a R$ 710,00.">
-                <span class="aro aro-1"></span><span class="aro aro-2"></span><span class="aro aro-3"></span>
-              </div>
-            </div>
-            <div class="barra-gesto" aria-hidden="true"><span></span></div>
-          </div>
-        </div>
-        <div class="lupa" aria-hidden="true"><p class="lupa-titulo">Dias 28 e 29: saídas e saldo</p><div><img src="/img/tela-saldo-fim-v80.webp" width="1170" height="2532" loading="lazy" decoding="async" alt=""></div></div>
-        <figcaption>Telas reais do app, versão 80, com dados fictícios.</figcaption>
-      </figure>
+    <figure>
+      <div class="fone"><img src="/img/tela-saldo.webp" srcset="/img/tela-saldo-420.webp 420w, /img/tela-saldo-600.webp 600w, /img/tela-saldo.webp 780w" sizes="(max-width: 560px) 80vw, 372px" decoding="async" width="780" height="1688" loading="lazy" alt="Tela Saldo dia a dia do app, com dados fictícios: hoje, dia 26, saldo de R$ 11.416,30; no dia 28 entram R$ 450,00, saem R$ 271,10 e o saldo fica em R$ 11.569,20."></div>
+      <figcaption class="nota">Telas do app com dados fictícios. Aqui, cada dia mostra o que entra, o que sai e o saldo que fica.</figcaption>
+    </figure>
+    <div>
+      <h2 id="t-como">O <span translate="no">LibMoney</span> põe a fatura no dia certo.</h2>
       <ol class="passos">
-        <li data-passo="1"><button type="button" data-ir="1"><span class="n" aria-hidden="true">1</span><strong>Comece pelo saldo de hoje</strong></button><p>Você informa o saldo, o que entra e o que sai.</p></li>
-        <li data-passo="2"><button type="button" data-ir="2"><span class="n" aria-hidden="true">2</span><strong>A fatura cai no vencimento</strong></button><p>No dia&nbsp;28 saem os R$&nbsp;3.120, e o saldo daquele dia já conta com isso.</p></li>
-        <li data-passo="3"><button type="button" data-ir="3"><span class="n" aria-hidden="true">3</span><strong>O dia que falta fica em vermelho</strong></button><p>Você vê o −R$&nbsp;390 hoje, dia&nbsp;7, com 21 dias pela frente.</p></li>
+        <li><span class="n" aria-hidden="true">1</span><div><h3>Comece pelo saldo de hoje</h3><p>Você informa o saldo, o que entra e o que sai.</p></div></li>
+        <li><span class="n" aria-hidden="true">2</span><div><h3>A fatura cai no vencimento</h3><p>No exemplo, os R$&nbsp;3.120 saem no dia&nbsp;28, e o saldo daquele dia já conta com isso.</p></div></li>
+        <li><span class="n" aria-hidden="true">3</span><div><h3>O dia que falta fica em vermelho</h3><p>Você vê o −R$&nbsp;390 hoje, dia&nbsp;7, com 21 dias pela frente.</p></div></li>
       </ol>
     </div>
   </div>
 </section>
 
-<!-- 4. O que fazer com o aviso -->
-<section class="agir" aria-labelledby="t-agir" data-revela>
-  <div class="env agir-grade">
+<section class="agir" aria-labelledby="t-agir">
+  <div class="env">
     <div>
-      <h2 id="t-agir" class="rev">Com o aviso, dá tempo de agir.</h2>
-      <p class="grande rev" style="--d:90ms">Receber antes, adiar uma conta ou segurar um gasto. Experimente a primeira.</p>
+      <h2 id="t-agir">Com o aviso, dá tempo de agir.</h2>
+      <p class="lead">Receber antes, adiar uma conta ou segurar um gasto. Experimente a primeira.</p>
     </div>
-    <div class="painel rev" style="--d:180ms" id="painel" data-estado="falta">
-      <div class="painel-cima">
+    <div class="simula" id="simula" data-estado="falta">
+      <div class="simula-topo">
         <div>
-          <p class="painel-rotulo">No dia&nbsp;28</p>
-          <p class="painel-saldo num" id="agir-saldo">−R$&nbsp;390</p>
-          <p class="painel-frase" id="agir-frase">Faltam R$&nbsp;390.</p>
+          <p>No dia&nbsp;28</p>
+          <p class="valor num" id="s-valor"><small>−R$</small>390</p>
+          <p class="frase" id="s-frase" role="status">Faltam R$&nbsp;390.</p>
         </div>
-        <div class="lib" data-lib data-humor="preocupado"></div>
+        <div class="lib" id="s-lib" data-humor="preocupado" role="img" aria-label="Lib, o passarinho do LibMoney"><svg viewBox="-10 -16 140 140" aria-hidden="true"><g class="h h-feliz"><g class="respira"><g class="broto"><path d="M60 28 C55 18 58 9 66 8 C68 16 66 23 60 28 Z" fill="#22C55E"/><path d="M60 28 C62 20 69 17 76 19 C73 26 67 29 60 28 Z" fill="#7ED957"/></g><path d="M51 104 v8 M69 104 v8" fill="none" stroke="#C98112" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="66" r="40" fill="#1F8F55"/><ellipse cx="60" cy="83" rx="25" ry="19" fill="#EAF7ED" opacity="1"/>
+    <g class="asa-d"><path d="M97 62 C106 70 104 86 92 93 C88 82 89 70 97 62 Z" fill="#176E42"/></g><g class="asa-e"><path d="M23 62 C14 70 16 86 28 93 C32 82 31 70 23 62 Z" fill="#176E42"/></g>
+    <g class="olhos"><circle cx="48" cy="57" r="10" fill="#fff"/><circle cx="72" cy="57" r="10" fill="#fff"/><circle cx="50" cy="58" r="5" fill="#141714"/><circle cx="74" cy="58" r="5" fill="#141714"/><circle cx="52" cy="56" r="1.7" fill="#fff"/><circle cx="76" cy="56" r="1.7" fill="#fff"/></g>
+    <ellipse cx="37" cy="72" rx="5" ry="3" fill="#F28CA0" opacity="0.6"/><ellipse cx="83" cy="72" rx="5" ry="3" fill="#F28CA0" opacity="0.6"/><path d="M55 68 L65 68 L60 75 Z" fill="#E2A43D"/></g></g><g class="h h-preocupado"><g class="tremor"><g class="respira">
+    <g class="broto"><path d="M60 28 C57 19 56 12 61 9 C65 15 64 22 60 28 Z" fill="#22C55E"/><path d="M60 28 C64 23 70 23 74 26 C70 30 65 30 60 28 Z" fill="#7ED957"/></g><path d="M51 104 v8 M69 104 v8" fill="none" stroke="#C98112" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="66" r="40" fill="#1F8F55"/><ellipse cx="60" cy="83" rx="25" ry="19" fill="#EAF7ED" opacity="1"/>
+    <g class="asa-d"><path d="M97 64 C106 72 104 88 92 94 C88 84 89 72 97 64 Z" fill="#176E42"/></g><g class="asa-e"><path d="M23 64 C14 72 16 88 28 94 C32 84 31 72 23 64 Z" fill="#176E42"/></g>
+    <path d="M39 46 L55 42" fill="none" stroke="#0F4D2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 46 L65 42" fill="none" stroke="#0F4D2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="olhos"><circle cx="48" cy="58" r="10" fill="#fff"/><circle cx="72" cy="58" r="10" fill="#fff"/><circle cx="48" cy="61" r="4" fill="#141714"/><circle cx="72" cy="61" r="4" fill="#141714"/><circle cx="49.5" cy="59.5" r="1.3" fill="#fff"/><circle cx="73.5" cy="59.5" r="1.3" fill="#fff"/></g>
+    <path d="M56 71 L64 71 L60 76 Z" fill="#E2A43D"/></g></g><path class="gota" d="M95 30 C90 38 90 43 95 43 C100 43 100 38 95 30 Z" fill="#6C9CE9"/></g><g class="h h-comemorando">
+    <path class="estrela" d="M8 -4 L10 2 L16 4 L10 6 L8 12 L6 6 L0 4 L6 2 Z" fill="#E2A43D"/><path class="estrela" d="M112 -6 L113.5 -1 L118 .5 L113.5 2 L112 7 L110.5 2 L106 .5 L110.5 -1 Z" fill="#E2A43D"/><path class="estrela" d="M118 40 L119 43 L122 44 L119 45 L118 48 L117 45 L114 44 L117 43 Z" fill="#7ED957"/>
+    <g class="festa"><g class="broto"><path d="M60 28 C55 18 58 9 66 8 C68 16 66 23 60 28 Z" fill="#22C55E"/><path d="M60 28 C62 20 69 17 76 19 C73 26 67 29 60 28 Z" fill="#7ED957"/></g><path d="M51 104 v8 M69 104 v8" fill="none" stroke="#C98112" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g class="asa-e"><path d="M25 60 C12 50 8 36 14 26 C22 36 29 46 32 56 Z" fill="#176E42"/></g><g class="asa-d"><path d="M95 60 C108 50 112 36 106 26 C98 36 91 46 88 56 Z" fill="#176E42"/></g><circle cx="60" cy="66" r="40" fill="#1F8F55"/><ellipse cx="60" cy="83" rx="25" ry="19" fill="#EAF7ED" opacity="1"/>
+    <path d="M40 59 Q48 49 56 59" fill="none" stroke="#141714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 59 Q72 49 80 59" fill="none" stroke="#141714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="37" cy="70" rx="6" ry="3.5" fill="#F28CA0" opacity="0.75"/><ellipse cx="83" cy="70" rx="6" ry="3.5" fill="#F28CA0" opacity="0.75"/>
+    <path d="M53 66 L67 66 L60 78 Z" fill="#E2A43D"/><path d="M55.5 70 L64.5 70 L60 77 Z" fill="#B7741A"/></g></g></svg></div>
       </div>
-      <div class="medidor" aria-hidden="true"><span class="medidor-agua" id="agua"></span><span class="medidor-zero"><i>zero</i></span></div>
-      <div id="controles" hidden>
-        <label for="antecipar">Receber antes do dia&nbsp;28: <b class="num" id="antecipar-valor">R$&nbsp;0</b></label>
-        <input type="range" id="antecipar" min="0" max="600" step="10" value="0">
-        <button type="button" class="atalho" id="atalho">E se fossem R$&nbsp;400?</button>
-      </div>
-      <p class="legenda">Simulação do site, com o exemplo fictício: o valor sai da entrada do dia&nbsp;30 e depende de você conseguir antecipar. O mês continua fechando em R$&nbsp;710.</p>
+      <label for="s-regua"><span>Receber antes do dia&nbsp;28</span><b class="num" id="s-antes">R$&nbsp;0</b></label>
+      <input type="range" id="s-regua" min="0" max="600" step="10" value="0">
+      <p class="nota">Simulação do site, com o exemplo fictício: o valor sai da entrada do dia&nbsp;30 e depende de você conseguir antecipar. O mês continua fechando em R$&nbsp;710.</p>
     </div>
   </div>
 </section>
 
-<!-- 4b. Calculadora em destaque -->
-<section class="calc-destaque" id="calculadora" aria-labelledby="t-calc" data-revela>
-  <div class="env calc-grade">
-    <div class="calc-texto">
-      <h2 id="t-calc" class="rev">Teste agora com os seus números.</h2>
-      <p class="grande rev" style="--d:80ms">Informe o saldo de hoje, o que entra e as suas contas. A calculadora mostra quanto deve sobrar em cada dia do mês e em qual dia o dinheiro pode faltar.</p>
-      <ul class="calc-beneficios rev" style="--d:140ms">
-        <li>Grátis e sem cadastro, direto aqui no site</li>
-        <li>Mostra o saldo previsto dia a dia e o ponto mais baixo</li>
-        <li>Separa quanto vai para contas fixas e para o dia a dia</li>
-      </ul>
-      <form class="calc-form rev" style="--d:200ms" action="/calculadora" id="calc-inicio">
-        <label class="calc-campo-rotulo" for="calc-saldo">Comece pelo saldo de hoje <span>(opcional)</span></label>
-        <div class="calc-form-linha">
-          <div class="calc-moeda">
-            <span aria-hidden="true">R$</span>
-            <input type="text" id="calc-saldo" inputmode="decimal" autocomplete="off" placeholder="0,00">
-          </div>
-          <button type="submit" class="botao botao--calc">
-            Simular meu mês
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+<section class="recursos" id="recursos" aria-labelledby="t-previsto">
+  <div class="env">
+    <div class="previsto">
+      <div>
+        <h2 id="t-previsto">Compare o planejado com o que aconteceu.</h2>
+        <p class="lead">Defina quanto pretende gastar em cada categoria e compare com os lançamentos do mês. Assim você percebe um excesso antes do fechamento.</p>
+      </div>
+      <div class="fone"><img src="/img/tela-previsto.webp" srcset="/img/tela-previsto-420.webp 420w, /img/tela-previsto-600.webp 600w, /img/tela-previsto.webp 780w" sizes="(max-width: 560px) 80vw, 372px" decoding="async" width="780" height="1688" loading="lazy" alt="Tela Previsto x Gasto do app, com dados fictícios: receitas de R$ 7.950,00 de R$ 8.000,00 previstos e despesas de R$ 5.153,90 de R$ 5.110,00 previstos."></div>
+    </div>
+
+    <div class="pecas">
+      <article class="peca cinza">
+        <h3>A fatura sai no dia em que vence</h3>
+        <p>A compra entra no orçamento no dia em que foi feita. O dinheiro só sai da conta quando a fatura vence. O LibMoney registra as duas datas.</p>
+        <div class="fotos">
+          <img src="/img/parte-fatura.webp" srcset="/img/parte-fatura-420.webp 420w, /img/parte-fatura.webp 732w" sizes="(max-width: 560px) 78vw, 400px" decoding="async" width="732" height="472" loading="lazy" alt="Parte da tela Contas e cartões, com dados fictícios: fatura de dezembro de R$ 1.350,00, vence em 5 dias, falta pagar.">
+          <img src="/img/parte-gastos.webp" srcset="/img/parte-gastos-420.webp 420w, /img/parte-gastos.webp 732w" sizes="(max-width: 560px) 78vw, 400px" decoding="async" width="732" height="352" loading="lazy" alt="Para onde foi a fatura: passeios R$ 640,00, mercado R$ 560,00 e celular R$ 150,00.">
         </div>
-        <p class="legenda">Enquanto você simula, os números ficam só neste navegador. Se quiser, você pode salvar o rascunho na sua conta (a importação automática entra na versão 81 do app Android).</p>
+      </article>
+      <article class="peca">
+        <h3>Separe dinheiro por objetivo</h3>
+        <p>O valor guardado para uma viagem ou reserva continua sendo seu. Por isso, o app não o registra como despesa ou receita.</p>
+        <div class="fotos">
+          <img class="folha" src="/img/parte-viagem.webp" srcset="/img/parte-viagem-420.webp 420w, /img/parte-viagem.webp 716w" sizes="(max-width: 560px) 78vw, 400px" decoding="async" width="716" height="446" loading="lazy" alt="Parte da tela Objetivos, com dados fictícios: viagem a Salvador em janeiro de 2027, R$ 280,00 de R$ 3.200,00 guardados.">
+          <img src="/img/parte-reserva.webp" srcset="/img/parte-reserva-420.webp 420w, /img/parte-reserva.webp 716w" sizes="(max-width: 560px) 78vw, 400px" decoding="async" width="716" height="290" loading="lazy" alt="Reserva de emergência: R$ 2.400,00 de R$ 12.000,00.">
+        </div>
+      </article>
+    </div>
+
+    <div class="tambem">
+      <h3>O que mais dá para fazer</h3>
+      <ul>
+        <li><b>Acompanhar todas as parcelas</b>Uma compra em 12 vezes compromete doze meses. O app cria as parcelas nas datas certas e mostra quantas faltam.</li>
+        <li><b>Importar o extrato do banco</b>Baixe o arquivo OFX no seu banco e abra no app. Ele lê data e valor e cria os lançamentos.</li>
+        <li><b>Organizar contas e carteiras</b>Transferências, contas fixas e o limite disponível de cada cartão, com as suas categorias.</li>
+        <li><b>Lembrar e guardar</b>Lembretes de vencimento, backup na nuvem e exportação dos seus dados.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="calc" id="calculadora" aria-labelledby="t-calc">
+  <div class="env">
+    <div class="calc-bloco">
+      <div>
+        <h2 id="t-calc">Teste agora com os seus números.</h2>
+        <p class="lead">Informe o saldo de hoje, o que entra e as suas contas. A calculadora mostra quanto deve sobrar em cada dia do mês e em qual dia o dinheiro pode faltar.</p>
+        <ul class="ok">
+          <li>Grátis e sem cadastro, direto aqui no site</li>
+          <li>Mostra o saldo previsto dia a dia e o ponto mais baixo</li>
+          <li>Separa quanto vai para contas fixas e para o dia a dia</li>
+        </ul>
+      </div>
+      <form action="/calculadora" id="calc-inicio">
+        <label for="calc-saldo">Comece pelo saldo de hoje <span>(opcional)</span></label>
+        <div class="moeda"><span aria-hidden="true">R$</span><input type="text" id="calc-saldo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+        <button type="submit" class="botao">Simular meu mês</button>
+        <p class="nota">Enquanto você simula, os números ficam só neste navegador. Se quiser, você pode salvar o rascunho na sua conta (a importação automática entra na versão 81 do app Android).</p>
       </form>
     </div>
-
-    <figure class="calc-palco rev" style="--d:160ms">
-      <div class="calc-palco-topo">
-        <span class="calc-passo-tag">
-          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 7h12" stroke="currentColor" stroke-width="1.8"/></svg>
-          Saldo de hoje
-        </span>
-        <span class="calc-passo-tag">
-          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3m0 0L4.5 6.5M8 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Entradas
-        </span>
-        <span class="calc-passo-tag">
-          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h8a1 1 0 0 1 1 1v9l-2-1.3L9 13l-2-1.3L5 13l-2-1.3V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          Contas
-        </span>
-      </div>
-
-      <div class="calc-visao" aria-hidden="true">
-        <div class="calc-visao-cab">
-          <span>Saldo previsto dia a dia</span>
-          <span class="calc-alerta-chip">Dia em que falta</span>
-        </div>
-        <div class="calc-mini-graf">
-          <span class="cm-zero"></span>
-          <span class="cm-zero-txt">R$&nbsp;0</span>
-          <span class="cm-zona-falta"></span>
-          <span class="cm-trilha cm-trilha-1"></span>
-          <span class="cm-trilha cm-trilha-2"></span>
-          <span class="cm-trilha cm-trilha-3"></span>
-          <span class="cm-trilha cm-trilha-sobe"></span>
-          <span class="cm-trilha cm-trilha-4"></span>
-          <span class="cm-ponto-falta"><i></i></span>
-          <span class="cm-balao">Alerta antes do vencimento</span>
-        </div>
-        <div class="calc-entregas">
-          <div>
-            <strong>Linha do mês</strong>
-            <span>dia a dia</span>
-          </div>
-          <div>
-            <strong>Dia mais apertado</strong>
-            <span>em destaque</span>
-          </div>
-          <div>
-            <strong>Peso no bolso</strong>
-            <span>fixas e dia a dia</span>
-          </div>
-        </div>
-      </div>
-      <figcaption>Prévia ilustrativa da calculadora. O resultado completo usa só os números que você informar.</figcaption>
-    </figure>
   </div>
 </section>
 
-<!-- 5. Baixar -->
-<span id="comecar"></span>
-<section class="baixar" aria-labelledby="t-baixar" data-revela>
-  <div class="env">
-    <div class="lib lib--grande" data-lib data-humor="comemorando"></div>
-    <h2 id="t-baixar" class="rev">Saiba o dia antes de ele chegar.</h2>
-    <p class="grande rev" style="--d:90ms">Três perguntas montam o seu primeiro mês: saldo de hoje, o que entra e o que sai.</p>
-    <p class="rev" style="--d:180ms"><a class="botao botao--claro botao--grande" data-baixar href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar grátis para Android</a></p>
-    <ul class="garantias rev" style="--d:260ms">
-      <li>Grátis no Android, sem informar cartão</li>
-      <li>Funciona sem internet depois do primeiro acesso</li>
-      <li>Não pedimos nem guardamos a senha do banco</li>
-    </ul>
-  </div>
-</section>
-
-<!-- Depois da história: preços, calculadora e dúvidas -->
 <span id="preco"></span>
-<section class="precos" id="precos" aria-labelledby="t-precos" data-revela>
+<section class="precos" id="precos" aria-labelledby="t-precos">
   <div class="env">
     <div class="precos-topo">
       <h2 id="t-precos">Quanto custa</h2>
       <fieldset class="periodo">
-        <legend class="oculto">Forma de cobrança</legend>
+        <legend class="oculto">Forma de cobrança do Sync e do Premium</legend>
         <label><input type="radio" name="periodo" value="anual" checked><span>Anual</span></label>
         <label><input type="radio" name="periodo" value="mensal"><span>Mensal</span></label>
       </fieldset>
     </div>
     <div class="planos">
-      <article class="plano plano--gratis rev">
+      <article class="plano gratis">
+        <svg class="onda" viewBox="0 0 358 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 128C70 62 128 86 180 106S300 144 358 74V200H0Z" fill="#187446"/></svg>
         <h3>Grátis no Android</h3>
         <p class="preco"><span class="num">R$&nbsp;0</span></p>
         <p class="cobranca">Sem prazo de teste e sem informar cartão.</p>
-        <ul><li>Sem limite de lançamentos, contas ou cartões</li><li>Saldo previsto de cada dia do mês</li><li>Funciona sem internet depois do primeiro acesso</li><li>Backup na nuvem, até sete cópias recentes</li></ul>
-        <a class="botao" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar grátis</a>
+        <ul class="ok"><li>Sem limite de lançamentos, contas ou cartões</li><li>Saldo previsto de cada dia do mês</li><li>Funciona sem internet depois do primeiro acesso</li><li>Backup na nuvem, até sete cópias recentes</li></ul>
+        <a class="botao claro" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar grátis</a>
       </article>
-      <article class="plano rev" style="--d:90ms">
+      <article class="plano">
         <h3>Sync</h3>
         <p class="preco"><span class="num" data-anual="R$&nbsp;12,50" data-mensal="R$&nbsp;14,99">R$&nbsp;12,50</span> por mês</p>
         <p class="cobranca" data-anual="Cobrado R$&nbsp;149,99 por ano. Economia de R$&nbsp;29,89." data-mensal="Cobrado todo mês.">Cobrado R$&nbsp;149,99 por ano. Economia de R$&nbsp;29,89.</p>
-        <ul><li>Tudo do grátis</li><li>Sincronização entre aparelhos</li><li>Acesso pelo navegador e finanças compartilhadas</li><li>Consulta pelo Claude e pelo ChatGPT</li></ul>
-        <a class="botao botao--contorno" data-assinar="sync" href="/assinar?plano=sync&amp;periodo=anual">Assinar o Sync</a>
+        <ul class="ok"><li>Tudo do grátis</li><li>Sincronização entre aparelhos</li><li>Acesso pelo navegador e finanças compartilhadas</li><li>Consulta pelo Claude e pelo ChatGPT</li></ul>
+        <a class="botao suave" data-assinar="sync" href="/assinar?plano=sync&amp;periodo=anual">Assinar o Sync</a>
       </article>
-      <article class="plano rev" style="--d:180ms">
+      <article class="plano">
         <h3>Premium</h3>
         <p class="preco"><span class="num" data-anual="R$&nbsp;20,00" data-mensal="R$&nbsp;29,99">R$&nbsp;20,00</span> por mês</p>
         <p class="cobranca" data-anual="Cobrado R$&nbsp;239,99 por ano. Economia de R$&nbsp;119,89." data-mensal="Cobrado todo mês.">Cobrado R$&nbsp;239,99 por ano. Economia de R$&nbsp;119,89.</p>
-        <ul><li>Tudo do Sync</li><li>Meu Assessor: uma pessoa acompanha as suas finanças com você</li><li>Open Finance com até 2 bancos, para lançar menos à mão</li></ul>
-        <a class="botao botao--contorno" data-assinar="premium" href="/assinar?plano=premium&amp;periodo=anual">Assinar o Premium</a>
+        <ul class="ok"><li>Tudo do Sync</li><li>Meu Assessor: uma pessoa acompanha as suas finanças com você</li><li>Open Finance com até 2 bancos, para lançar menos à mão</li></ul>
+        <a class="botao suave" data-assinar="premium" href="/assinar?plano=premium&amp;periodo=anual">Assinar o Premium</a>
       </article>
     </div>
-    <p class="legenda">Para assinar é preciso ter uma conta, criada no app. Sem fidelidade, 7 dias para desistir com o valor de volta, e cancelar nunca apaga os seus lançamentos.</p>
+    <p class="nota">Para assinar é preciso ter uma conta, criada no app. Sem fidelidade, 7 dias para desistir com o valor de volta, e cancelar nunca apaga os seus lançamentos. <a class="elo" href="/comparar">Compare com outros apps de finanças</a></p>
   </div>
 </section>
 
 <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
-  <div class="env estreito">
-    <h2 id="t-duvidas">Perguntas frequentes</h2>
-    <details><summary>O que é o LibMoney?</summary><p>Um app de controle financeiro pessoal que mostra quanto deve sobrar em cada dia do mês, contando o que ainda vai entrar e sair.</p></details>
-    <details><summary>O que mais o LibMoney faz?</summary><p>Além do saldo de cada dia, você registra receitas e despesas com as suas categorias, organiza contas e carteiras, faz transferências, cadastra contas fixas e compras parceladas, acompanha a fatura e o limite disponível do cartão, compara o previsto com o gasto, cria objetivos, recebe lembretes de vencimento, importa extrato em arquivo OFX e exporta os seus dados.</p></details>
-    <details><summary>É grátis mesmo?</summary><p>Sim. No Android você usa as finanças completas sem prazo de teste nem mensalidade. Sync e Premium são assinaturas opcionais.</p></details>
-    <details><summary>O app se conecta ao meu banco?</summary><p>No Premium, até 2 bancos pelo Open Finance, com autorização no próprio banco. No grátis, você lança à mão ou importa o extrato em arquivo OFX.</p></details>
-    <details><summary>Preciso de internet?</summary><p>Só no primeiro acesso, para entrar na conta. Depois o app funciona sem conexão e atualiza a cópia de segurança quando a internet volta.</p></details>
-    <details><summary>Tem para iPhone ou computador?</summary><p>O app instalado hoje é para Android; a versão para iPhone está em preparação. O acesso pelo navegador faz parte do Sync.</p></details>
-    <details><summary>Posso cancelar quando quiser?</summary><p>Sim, sem fidelidade. Nos primeiros 7 dias depois da primeira cobrança você pode desistir e receber o valor de volta. Cancelar não apaga os lançamentos.</p></details>
+  <div class="env">
+    <div>
+      <h2 id="t-duvidas">Perguntas frequentes</h2>
+      <p class="ajuda">Ainda tem dúvidas? Fale com o suporte, é uma pessoa quem responde. <a class="elo" href="https://wa.me/5564993065328?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20LibMoney" target="_blank" rel="noopener">Suporte no WhatsApp</a></p>
+    </div>
+    <div><details><summary>O que é o LibMoney?</summary><p>Um app de controle financeiro pessoal que mostra quanto deve sobrar em cada dia do mês, contando o que ainda vai entrar e sair.</p></details>
+      <details><summary>O que mais o LibMoney faz?</summary><p>Além do saldo de cada dia, você registra receitas e despesas com as suas categorias, organiza contas e carteiras, faz transferências, cadastra contas fixas e compras parceladas, acompanha a fatura e o limite disponível do cartão, compara o previsto com o gasto, cria objetivos, recebe lembretes de vencimento, importa extrato em arquivo OFX e exporta os seus dados.</p></details>
+      <details><summary>É grátis mesmo?</summary><p>Sim. No Android você usa as finanças completas sem prazo de teste nem mensalidade. Sync e Premium são assinaturas opcionais.</p></details>
+      <details><summary>Como funciona o plano anual?</summary><p>Você paga o ano de uma vez e o mês sai mais barato: o Sync anual custa R$ 149,99 (R$ 12,50 por mês) e o Premium anual custa R$ 239,99 (R$ 20,00 por mês, R$ 119,89 a menos que doze meses do mensal). A cobrança se repete uma vez por ano até você cancelar.</p></details>
+      <details><summary>O app se conecta ao meu banco?</summary><p>No Premium, até 2 bancos pelo Open Finance, com autorização no próprio banco. No grátis, você lança à mão ou importa o extrato em arquivo OFX.</p></details>
+      <details><summary>Preciso de internet?</summary><p>Só no primeiro acesso, para entrar na conta. Depois o app funciona sem conexão e atualiza a cópia de segurança quando a internet volta.</p></details>
+      <details><summary>Tem para iPhone ou computador?</summary><p>O app instalado hoje é para Android; a versão para iPhone está em preparação. O acesso pelo navegador faz parte do Sync.</p></details>
+      <details><summary>Posso cancelar quando quiser?</summary><p>Sim, sem fidelidade. Nos primeiros 7 dias depois da primeira cobrança você pode desistir e receber o valor de volta. Cancelar não apaga os lançamentos.</p></details>
+      <details><summary>Como faço para instalar o LibMoney?</summary><p>Toque em baixar para abrir a página do LibMoney na Google Play e siga as instruções de instalação.</p></details></div>
+  </div>
+</section>
+
+<section class="guias" id="guias" aria-labelledby="t-guias">
+  <div class="env">
+    <div>
+      <h2 id="t-guias">Para organizar o mês, com ou sem o app</h2>
+      <p class="ajuda"><a class="elo" href="/guias/">Todos os guias</a></p>
+    </div>
+    <ul>
+      <li><a href="/guias/quanto-vai-sobrar-no-fim-do-mes"><b>Como saber quanto vai sobrar no fim do mês</b><span>A conta simples que mostra o dia mais apertado antes de ele chegar.</span></a></li>
+      <li><a href="/guias/como-organizar-a-fatura-do-cartao"><b>Como organizar a fatura do cartão de crédito</b><span>Por que a fatura pega de surpresa mesmo quando você anota tudo, e como evitar.</span></a></li>
+      <li><a href="/guias/planilha-ou-app-de-controle-financeiro"><b>Planilha ou app de controle financeiro?</b><span>O que cada um faz bem, e quando vale trocar a planilha por um app.</span></a></li>
+      <li><a href="/guias/parcelar-ou-pagar-a-vista"><b>Parcelar ou pagar à vista? Três perguntas para decidir</b><span>Quando o desconto compensa e como saber se a parcela cabe nos próximos meses.</span></a></li>
+      <li><a href="/guias/reserva-de-emergencia-por-onde-comecar"><b>Reserva de emergência: quanto guardar e por onde começar</b><span>A conta parte do que você gasta, não do que ganha, e começa com uma meta pequena.</span></a></li>
+      <li><a href="/guias/o-que-e-open-finance"><b>O que é Open Finance e como conectar o banco sem dar a senha</b><span>O que você autoriza, onde autoriza, como cancelar e o que conferir antes de aceitar.</span></a></li>
+      <li><a href="/guias/como-perguntar-ao-chatgpt-quanto-sobra"><b>Como perguntar ao ChatGPT quanto vai sobrar no fim do mês</b><span>O que o assistente precisa saber para responder certo, à mão ou pelo conector do LibMoney.</span></a></li>
+    </ul>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="env">
-    <nav aria-label="Rodapé" id="guias">
-      <a href="/guias/quanto-vai-sobrar-no-fim-do-mes">Quanto vai sobrar no fim do mês</a>
-      <a href="/guias/como-organizar-a-fatura-do-cartao">Como organizar a fatura</a>
-      <a href="/guias/">Todos os guias</a>
-      <a href="/comparar">Comparar</a>
-      <a href="/app/">Entrar</a>
-      <a href="/sobre">O que é o LibMoney</a>
-      <a href="/assistentes-de-ia">Assistentes de IA</a>
-      <a href="https://wa.me/5564993065328" target="_blank" rel="noopener">Suporte no WhatsApp</a>
-      <a href="/privacidade">Privacidade</a>
-      <a href="/termos">Termos de uso</a>
-    </nav>
-    <p>Já tinha Licença Vitalícia? Seus dados e direitos continuam preservados.</p>
-    <p>© 2026 <span translate="no">LibMoney</span>. Feito no Brasil.</p>
-  </div>
-</footer>
+<div class="fim">
+  <section class="env baixar" id="comecar" aria-labelledby="t-baixar">
+    <div>
+      <h2 id="t-baixar">Saiba o dia antes de ele chegar.</h2>
+      <p class="lead">Três perguntas montam o seu primeiro mês: saldo de hoje, o que entra e o que sai.</p>
+      <a class="botao claro" href="https://play.google.com/store/apps/details?id=com.libmoney.libmoney">Baixar grátis para Android</a>
+      <ul class="ok"><li>Grátis no Android, sem informar cartão</li><li>Funciona sem internet depois do primeiro acesso</li><li>Não pedimos nem guardamos a senha do banco</li></ul>
+    </div>
+    <div class="lib" aria-hidden="true"><svg viewBox="-10 -16 140 140" aria-hidden="true"><g class="h h-comemorando">
+    <path class="estrela" d="M8 -4 L10 2 L16 4 L10 6 L8 12 L6 6 L0 4 L6 2 Z" fill="#E2A43D"/><path class="estrela" d="M112 -6 L113.5 -1 L118 .5 L113.5 2 L112 7 L110.5 2 L106 .5 L110.5 -1 Z" fill="#E2A43D"/><path class="estrela" d="M118 40 L119 43 L122 44 L119 45 L118 48 L117 45 L114 44 L117 43 Z" fill="#7ED957"/>
+    <g class="festa"><g class="broto"><path d="M60 28 C55 18 58 9 66 8 C68 16 66 23 60 28 Z" fill="#22C55E"/><path d="M60 28 C62 20 69 17 76 19 C73 26 67 29 60 28 Z" fill="#7ED957"/></g><path d="M51 104 v8 M69 104 v8" fill="none" stroke="#C98112" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g class="asa-e"><path d="M25 60 C12 50 8 36 14 26 C22 36 29 46 32 56 Z" fill="#176E42"/></g><g class="asa-d"><path d="M95 60 C108 50 112 36 106 26 C98 36 91 46 88 56 Z" fill="#176E42"/></g><circle cx="60" cy="66" r="40" fill="#1F8F55"/><ellipse cx="60" cy="83" rx="25" ry="19" fill="#EAF7ED" opacity="1"/>
+    <path d="M40 59 Q48 49 56 59" fill="none" stroke="#141714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 59 Q72 49 80 59" fill="none" stroke="#141714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="37" cy="70" rx="6" ry="3.5" fill="#F28CA0" opacity="0.75"/><ellipse cx="83" cy="70" rx="6" ry="3.5" fill="#F28CA0" opacity="0.75"/>
+    <path d="M53 66 L67 66 L60 78 Z" fill="#E2A43D"/><path d="M55.5 70 L64.5 70 L60 77 Z" fill="#B7741A"/></g></g></svg></div>
+  </section>
+  <footer class="env">
+    <div class="pe">
+      <nav aria-label="Rodapé">
+        <a href="/sobre">O que é o LibMoney</a>
+        <a href="/comparar">Comparar</a>
+        <a href="/assistentes-de-ia">Assistentes de IA</a>
+        <a href="/guias/">Guias</a>
+        <a href="/app/">Entrar</a>
+        <a href="https://wa.me/5564993065328" target="_blank" rel="noopener">Suporte no WhatsApp</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos de uso</a>
+      </nav>
+      <p>Já tinha Licença Vitalícia? Seus dados e direitos continuam preservados.</p>
+      <p>© 2026 <span translate="no">LibMoney</span>. Feito no Brasil.</p>
+    </div>
+  </footer>
+</div>
 
-<script src="/cena.js" defer></script>
+<script src="/cena.js"></script>
 </body>
 </html>
